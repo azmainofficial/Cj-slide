@@ -517,7 +517,7 @@ export function SlideRenderer({
       {/* SLIDES 8–11: HARDWARE KIT EXHIBITS 1–4 */}
       {slide.kind === "kit" && slide.kitItems && slide.kitMediaId && (
         <>
-          <SlideEditorialHeader slide={slide} />
+          <SlideEditorialHeader slide={slide} compact />
           <KitExhibitSlide
             exhibitNumber={slide.kitNumber ?? 1}
             mediaId={slide.kitMediaId}
@@ -531,7 +531,7 @@ export function SlideRenderer({
       {/* SLIDE 12: POWER, MEASUREMENTS & SAFETY (EXHIBIT 5) */}
       {slide.kind === "safety" && slide.safetyBlocks && (
         <>
-          <SlideEditorialHeader slide={slide} />
+          <SlideEditorialHeader slide={slide} compact />
           <KitExhibitSlide
             exhibitNumber={5}
             mediaId="comp-power-multimeter"

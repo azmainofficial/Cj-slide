@@ -48,6 +48,29 @@ export interface QuizCardItem {
   explanation: string;
 }
 
+export type KitHotspotPlacement =
+  | "above"
+  | "above-left"
+  | "above-right"
+  | "right"
+  | "left"
+  | "below"
+  | "below-left"
+  | "below-right";
+
+export interface KitPhotoHotspot {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  placement?: KitHotspotPlacement;
+}
+
+export interface KitScratchPill {
+  when: string;
+  doAction: string;
+}
+
 export interface KitSpecItem {
   title: string;
   role: string;
@@ -56,6 +79,8 @@ export interface KitSpecItem {
   quickFact: string;
   examples: string[];
   badge: string;
+  hotspots?: KitPhotoHotspot[];
+  scratchPill?: KitScratchPill;
 }
 
 export interface SafetyBlockItem {
@@ -465,6 +490,15 @@ export const SLIDES: SlideDefinition[] = [
           "Listens to ultrasonic, smoke, and light sensors",
           "Sends live clues right to your computer screen when testing",
         ],
+        hotspots: [
+          {
+            id: "arduino-uno-brain",
+            label: "Arduino Uno Brain",
+            x: 42,
+            y: 56,
+            placement: "below",
+          },
+        ],
       },
       {
         title: "Scratch & Arduino IDE",
@@ -478,6 +512,19 @@ export const SLIDES: SlideDefinition[] = [
           "Visual Scratch blocks make IF-Then robot rules click in minutes",
           "Ready to level up? Switch straight into Arduino IDE",
         ],
+        hotspots: [
+          {
+            id: "usb-upload-cable",
+            label: "USB Upload Cable",
+            x: 27,
+            y: 31,
+            placement: "right",
+          },
+        ],
+        scratchPill: {
+          when: "Button Pressed",
+          doAction: "Blink LED!",
+        },
       },
       {
         title: "Logic Gates & Bluetooth Chip",
@@ -490,6 +537,22 @@ export const SLIDES: SlideDefinition[] = [
         examples: [
           "Build real AND, OR, and NOT decision circuits with LEDs",
           "Pair Bluetooth so your smartphone drives your robot wirelessly",
+        ],
+        hotspots: [
+          {
+            id: "hc05-bluetooth",
+            label: "HC-05 Bluetooth",
+            x: 61,
+            y: 39,
+            placement: "below-left",
+          },
+          {
+            id: "led-logic-circuit",
+            label: "LED Logic Circuit",
+            x: 78,
+            y: 36,
+            placement: "above-right",
+          },
         ],
       },
     ],
