@@ -250,7 +250,6 @@ export const SLIDES: SlideDefinition[] = [
     subtitle:
       "WRO Asia-Pacific Bronze Medalist, autonomous systems builder, and your hands-on mentor at Creative Juniors.",
     camera: { position: [-2.6, 1.5, 8.4], lookAt: [0.3, 0, 0], accentHex: "#6654ec" },
-    mediaIds: ["mentor-azmain-portrait"],
     mentor: {
       name: "Azmain Sheikh",
       fullName: "Md. Azmain Sheikh Rubayed",

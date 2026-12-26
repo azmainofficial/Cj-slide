@@ -110,22 +110,6 @@ export const MEDIA_MANIFEST: Record<string, MediaSlot> = {
   },
 
   // Mentor (public/images/mentor/)
-  "mentor-azmain-portrait": {
-    id: "mentor-azmain-portrait",
-    category: "mentor",
-    path: "/images/mentor/azmain-sheikh-portrait.jpg",
-    status: "ready",
-    label: "Azmain Sheikh — Portrait",
-    alt: "Azmain Sheikh — Mentor & Robotics Instructor at Creative Juniors",
-    captureHint: "Real well-lit portrait photo of Azmain Sheikh in lab or studio setting",
-    aspectRatio: "4/5",
-    attribution: {
-      source: "GitHub profile photo — github.com/azmainofficial",
-      author: "Azmain Sheikh",
-      license: "Official Mentor Portrait",
-      sourceUrl: "https://github.com/azmainofficial",
-    },
-  },
   "mentor-workshop-action": {
     id: "mentor-workshop-action",
     category: "mentor",

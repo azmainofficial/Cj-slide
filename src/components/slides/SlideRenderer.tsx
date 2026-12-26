@@ -305,9 +305,9 @@ export function SlideRenderer({
         </div>
       )}
 
-      {/* SLIDE 3: MENTOR PORTFOLIO — Editorial Magazine Feature Portrait Spread */}
+      {/* SLIDE 3: MENTOR PORTFOLIO — Editorial Credential & Trophy Spread */}
       {slide.kind === "mentor" && slide.mentor && (
-        <div className="relative grid items-center gap-5 lg:grid-cols-[0.68fr_1.32fr] lg:gap-8">
+        <div className="relative grid items-center gap-5 lg:grid-cols-[0.76fr_1.24fr] lg:gap-8">
           {/* Giant subtle ghost chapter numeral matching Slide 2 */}
           <span
             aria-hidden="true"
@@ -316,59 +316,124 @@ export function SlideRenderer({
             03
           </span>
 
-          {/* Left Column: Crisp Portrait + Quick Stats & Verified Links */}
-          <div className="relative z-10 flex flex-col gap-3">
-            <MediaStageFrame
-              slotId="mentor-azmain-portrait"
-              lowGpuMode={lowGpuMode}
-              imageClassName="object-top"
-              caption="WRO Asia-Pacific Bronze Medalist · Team Blueprint"
-              aspectClass="aspect-square max-h-[340px] sm:max-h-[355px] w-full"
+          {/* Left Column: Bright Editorial Mentor Credential & Trophy Feature Card */}
+          <motion.article
+            aria-label="Mentor credentials and competition trophy highlight"
+            initial={lowGpuMode ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, ease: EASE_EXPO }}
+            className="cj-surface-elevated relative z-10 flex flex-col justify-between gap-4 overflow-hidden p-5 sm:p-6"
+          >
+            {/* Subtle top brand spectrum hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#6654ec] via-[#ff667e] to-[#ffcb55]"
             />
 
-            {/* Editorial Quick Stats + Social Links Bar */}
-            <div className="cj-surface flex flex-col gap-2.5 p-3.5">
-              <div className="grid grid-cols-2 divide-x divide-[#252448]/10 text-center">
-                <div className="pr-2">
-                  <p className="font-display text-lg font-extrabold leading-none text-[#6654ec]">
-                    59+
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#646582]">
-                    GitHub Repos
-                  </p>
-                </div>
-                <div className="pl-2">
-                  <p className="font-display text-lg font-extrabold leading-none text-[#ff667e]">
-                    25 Countries
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#646582]">
-                    WRO Asia-Pacific
-                  </p>
-                </div>
+            {/* Subtle daylight blueprint dot-grid accent in top-right */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-0 h-32 w-32 opacity-45"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(102, 84, 236, 0.22) 1.25px, transparent 1.25px)",
+                backgroundSize: "14px 14px",
+                maskImage: "radial-gradient(circle at 100% 0%, black 25%, transparent 78%)",
+                WebkitMaskImage:
+                  "radial-gradient(circle at 100% 0%, black 25%, transparent 78%)",
+              }}
+            />
+
+            {/* Monogram Crest + Lead Robotics Mentor Pill */}
+            <header className="relative z-10 flex items-center gap-3.5 pt-1">
+              <div
+                aria-hidden="true"
+                className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#6654ec] shadow-[0_10px_24px_rgba(102,84,236,0.28)]"
+              >
+                <span className="pointer-events-none absolute inset-1.5 rounded-[11px] border border-white/30" />
+                <span className="font-display text-2xl font-extrabold tracking-tight text-white">
+                  AS
+                </span>
+                <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-white bg-[#ffcb55]" />
               </div>
 
-              <div className="grid grid-cols-2 gap-2 border-t border-[#252448]/10 pt-2.5">
-                <a
-                  href={slide.mentor.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cj-btn-ghost min-h-9 px-3 py-1.5 font-mono text-[11px] font-bold"
-                >
-                  <span>GitHub</span>
-                  <ExternalLink className="h-3 w-3 text-[#6654ec]" aria-hidden="true" />
-                </a>
-                <a
-                  href={slide.mentor.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cj-btn-ghost min-h-9 px-3 py-1.5 font-mono text-[11px] font-bold"
-                >
-                  <span>LinkedIn</span>
-                  <ExternalLink className="h-3 w-3 text-[#6654ec]" aria-hidden="true" />
-                </a>
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-[#6654ec]/25 bg-[#f1efff] px-2.5 py-1 font-mono text-[9.5px] font-extrabold uppercase leading-snug tracking-[0.06em] text-[#5242d3] sm:rounded-full sm:text-[10px] sm:tracking-wider">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff667e]" aria-hidden="true" />
+                  <span>Creative Juniors · Lead Robotics Mentor</span>
+                </span>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#646582]">
+                  Autonomous Systems &amp; Hardware Lab
+                </p>
               </div>
+            </header>
+
+            {/* Prominent WRO Asia-Pacific Bronze Medalist Trophy Callout */}
+            <div className="relative z-10 rounded-2xl border border-[#ffcb55]/60 bg-gradient-to-br from-[#fffaf0] via-[#fffdf7] to-[#fff3d1] p-4 shadow-[0_8px_22px_rgba(255,203,85,0.16)]">
+              <div className="flex items-start justify-between gap-2.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ffcb55]/35 text-[#9e5d00] shadow-xs">
+                  <Trophy className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="inline-flex items-center rounded-full border border-[#d98a00]/25 bg-white/90 px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#9e5d00]">
+                  Bronze Medal
+                </span>
+              </div>
+
+              <h2 className="mt-3 font-display text-lg font-extrabold leading-tight text-[#252448] sm:text-[19px]">
+                WRO Asia-Pacific Bronze Medalist
+              </h2>
+              <p className="mt-1 text-xs font-bold leading-snug text-[#4b4c6b]">
+                Future Engineers · Team Blueprint · &ldquo;Talos&rdquo;
+              </p>
+              <p className="mt-2 border-t border-[#d98a00]/15 pt-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#8a5300]">
+                Onboard-AI Autonomous Rover · ~150 Teams
+              </p>
             </div>
-          </div>
+
+            {/* Crisp 2-Stat Row */}
+            <dl className="relative z-10 grid grid-cols-2 gap-2.5">
+              <div className="flex flex-col-reverse items-center rounded-2xl border border-[#252448]/8 bg-[#fbfbff] px-3 py-3 text-center">
+                <dt className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#646582]">
+                  GitHub Repos
+                </dt>
+                <dd className="font-display text-2xl font-extrabold leading-none text-[#6654ec] tabular-nums">
+                  59+
+                </dd>
+              </div>
+              <div className="flex flex-col-reverse items-center rounded-2xl border border-[#252448]/8 bg-[#fbfbff] px-3 py-3 text-center">
+                <dt className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#646582]">
+                  Countries Competed
+                </dt>
+                <dd className="font-display text-2xl font-extrabold leading-none text-[#ff667e] tabular-nums">
+                  25
+                </dd>
+              </div>
+            </dl>
+
+            {/* Direct Clickable GitHub & LinkedIn Links */}
+            <footer className="relative z-10 grid grid-cols-2 gap-2.5 border-t border-[#252448]/10 pt-3.5">
+              <a
+                href={slide.mentor.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile for Azmain Sheikh (opens in new tab)"
+                className="cj-btn-primary min-h-10 px-3 py-2 font-mono text-[11px] font-bold"
+              >
+                <span>GitHub</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={slide.mentor.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile for Azmain Sheikh (opens in new tab)"
+                className="cj-btn-ghost min-h-10 px-3 py-2 font-mono text-[11px] font-bold"
+              >
+                <span>LinkedIn</span>
+                <ExternalLink className="h-3.5 w-3.5 text-[#6654ec]" aria-hidden="true" />
+              </a>
+            </footer>
+          </motion.article>
 
           {/* Right Column: Verified Bio, 3 Highlight Cards & Core Skill Badges */}
           <div className="relative z-10 flex flex-col gap-3.5">
