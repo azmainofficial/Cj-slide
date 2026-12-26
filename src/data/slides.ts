@@ -1171,23 +1171,23 @@ export const SLIDES: SlideDefinition[] = [
       {
         level: "Level 2",
         badge: "NEXT STAGE",
-        name: "Robotics & IoT Innovators + Robo Camp / Robotics Ovijan",
-        duration: "Smart Home IoT · Weather Stations · Innovation Pitch",
+        name: "IoT & Advance Robotics 1",
+        duration: "Connected IoT Devices · Advanced Sensors · Autonomous Systems",
         outcomes: [
-          "Build Wi-Fi Smart Home gadgets & live Weather Stations",
-          "Join Creative Juniors Robo Camp & Robotics Ovijan sprints",
-          "Pitch your own original invention to mentors & parents",
+          "Build Wi-Fi Smart Home IoT gadgets & live sensor dashboards",
+          "Master advanced motor control, multi-sensor fusion & smart actuators",
+          "Design & pitch your own original connected robot invention",
         ],
       },
       {
         level: "Level 3",
         badge: "GLOBAL STAGE",
-        name: "WRO / WROBd · IRO · RoboKickers · NASA Space Apps",
+        name: "WRO / WROBd · IRO",
         duration: "National & International Youth Championships",
         outcomes: [
-          "Compete in WRO Bangladesh, International Robot Olympiad & RoboKickers",
-          "Team up for NASA Space Apps & national science carnivals",
-          "Represent your school with real competition-tested robots!",
+          "Compete in World Robot Olympiad (WRO / WROBd) & International Robot Olympiad (IRO)",
+          "Qualify through national robotics olympiads & STEM showcases",
+          "Represent Bangladesh & your school with real competition-tested robots!",
         ],
       },
     ],
@@ -1196,46 +1196,38 @@ export const SLIDES: SlideDefinition[] = [
     id: 16,
     slug: "slide-16",
     kind: "contests",
-    eyebrow: "Real Arenas Across Bangladesh & The World",
+    eyebrow: "WRO Bangladesh 2026 · Real Competition Arenas",
     title: "Robotics Contests & Community Ahead",
     subtitle:
-      "Creative Juniors students don't just study in class — they cheer, compete, and win on real robotics stages!",
+      "Creative Juniors students don't just study in class — they build, compete, and win medals at real robotics Olympiads!",
     camera: { position: [-3.0, 1.4, 8.5], lookAt: [0, 0, 0], accentHex: "#ffcb55" },
-    mediaIds: ["contest-wro", "contest-cj-robokickers"],
+    mediaIds: [
+      "contest-wro-2026-4",
+      "contest-wro-2026-2",
+      "contest-wro-2026-5",
+      "contest-wro-2026-3",
+      "contest-wro-2026-1",
+    ],
     contests: [
       {
         name: "World Robot Olympiad (WRO & WROBd)",
         shortName: "WRO / WROBd",
-        ageRange: "Proud Sponsor",
+        ageRange: "National & Global",
         focus:
-          "Creative Juniors sponsors & supports WRO Bangladesh — autonomous mission mats and creative future-innovator builds.",
-        mediaId: "contest-wro",
+          "Creative Juniors teams actively compete at WRO Bangladesh — from RoboMission autonomous mats to Future Innovators prototypes and national podium finishes.",
+        mediaId: "contest-wro-2026-4",
       },
       {
         name: "International Robot Olympiad (IRO)",
         shortName: "IRO",
         ageRange: "Global Stage",
         focus:
-          "Introduced in Week 1 so juniors know how international mission & creative robotics categories work from day one.",
-      },
-      {
-        name: "RoboKickers & Robo Camp Arenas",
-        shortName: "RoboKickers",
-        ageRange: "National Arena",
-        focus:
-          "Creative Juniors' national soccer-bot & Robo Camp tournaments blending Bluetooth control, fast wheels, and team strategy!",
-        mediaId: "contest-cj-robokickers",
-      },
-      {
-        name: "Robotics Ovijan & NASA Space Apps",
-        shortName: "STEM Festivals",
-        ageRange: "Nationwide",
-        focus:
-          "School STEM carnivals, Robotics Ovijan showcases, and global youth hackathons where kids pitch real problem-solving tech.",
+          "Introduced in Week 1 so juniors understand how international mission, physical, and creative robotics olympiad categories work from day one.",
+        mediaId: "contest-wro-2026-2",
       },
     ],
     contestNote:
-      "First Things First: This 2-month course builds the rock-solid electronics, logic, and robot-building skills that get you ready for competition teams!",
+      "First Things First: This 2-month course builds the rock-solid electronics, logic, and robot-building skills that get you ready for WROBd & IRO competition teams!",
   },
   {
     id: 17,

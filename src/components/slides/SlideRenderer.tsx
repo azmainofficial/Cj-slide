@@ -838,55 +838,147 @@ export function SlideRenderer({
           </>
         )}
 
-      {/* SLIDE 16: REPUTED ROBOTICS CONTESTS — Full-Width Competition Editorial Split */}
+      {/* SLIDE 16: WRO 2026 ACTIVITY GALLERY & OLYMPIAD CONTESTS */}
       {slide.kind === "contests" && slide.contests && (
         <>
           <SlideEditorialHeader slide={slide} compact />
-          <div className="flex flex-col gap-3.5">
-            {/* Dual Real Competition Photography Showcase */}
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              <MediaStageFrame
-                slotId="contest-wro"
-                lowGpuMode={lowGpuMode}
-                badge="WRO / WROBd"
-                caption="World Robot Olympiad — Autonomous Mission Arenas"
-                aspectClass="h-[195px] w-full sm:h-[220px] 2xl:h-[280px]"
-              />
-              <MediaStageFrame
-                slotId="contest-cj-robokickers"
-                lowGpuMode={lowGpuMode}
-                badge="CREATIVE JUNIORS · ROBOKICKERS"
-                caption="Creative Juniors Robo Camp & RoboKickers — Live Soccer-Bot & Line-Follower Arenas"
-                imageClassName="object-[center_72%]"
-                aspectClass="h-[195px] w-full sm:h-[220px] 2xl:h-[280px]"
-              />
-            </div>
-
-            {/* Clean 4-Column Typographic Contest Index */}
-            <div className="cj-surface grid divide-y divide-[#252448]/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-              {slide.contests.map((contest) => (
-                <article key={contest.name} className="p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#6654ec]">
-                      <Trophy className="h-3.5 w-3.5 text-[#d98a00]" aria-hidden="true" />
-                      {contest.shortName}
-                    </span>
-                    <span className="font-mono text-[10px] font-bold text-[#646582]">
-                      {contest.ageRange}
-                    </span>
-                  </div>
-                  <h2 className="mt-1.5 font-display text-base font-extrabold leading-snug text-[#252448]">
-                    {contest.name}
-                  </h2>
-                  <p className="mt-1 text-xs font-semibold leading-relaxed text-[#646582]">
-                    {contest.focus}
-                  </p>
-                </article>
+          <div className="flex flex-col gap-3">
+            {/* 4-Photo WRO Bangladesh 2026 Real Activity Gallery */}
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {[
+                {
+                  src: "/images/contests/wro-2026-4.jpg",
+                  alt: "Junior competitor launching an autonomous robot on the WRO Bangladesh 2026 RoboMission mat",
+                  badge: "WRO 2026 · ROBOMISSION",
+                  caption: "Autonomous robot launch on the national mat",
+                  pos: "object-[center_28%]",
+                },
+                {
+                  src: "/images/contests/wro-2026-2.jpg",
+                  alt: "Creative Juniors Team Circuit Breakers presenting their Cultural Companion Robot at WRO Bangladesh 2026",
+                  badge: "TEAM CIRCUIT BREAKERS",
+                  caption: "Future Innovators robot demo booth",
+                  pos: "object-center",
+                },
+                {
+                  src: "/images/contests/wro-2026-5.jpg",
+                  alt: "Creative Juniors students and mentors competing live on the WRO Bangladesh 2026 arena",
+                  badge: "LIVE ARENA ACTION",
+                  caption: "Head-to-head competition testing",
+                  pos: "object-[center_35%]",
+                },
+                {
+                  src: "/images/contests/wro-2026-3.jpg",
+                  alt: "Creative Juniors WRO Bangladesh 2026 finalists giving thumbs-up at their workbench",
+                  badge: "WRO 2026 FINALISTS",
+                  caption: "Team spirit at the national workbench",
+                  pos: "object-[center_25%]",
+                },
+              ].map((photo, idx) => (
+                <motion.figure
+                  key={photo.src}
+                  initial={lowGpuMode ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: idx * 0.06,
+                    ease: EASE_EXPO,
+                  }}
+                  className="cj-hover-lift group relative h-[170px] overflow-hidden rounded-[22px] border border-[#252448]/10 bg-[#1b1a34] shadow-[0_10px_28px_rgba(37,36,72,0.09)] sm:h-[195px] 2xl:h-[245px]"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 1024px) 46vw, 24vw"
+                    className={`object-cover ${photo.pos} transition-transform duration-500 group-hover:scale-105`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14132b]/88 via-[#14132b]/18 to-transparent"
+                  />
+                  <span className="absolute left-2.5 top-2.5 rounded-full bg-white/92 px-2.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-[#252448] shadow-xs">
+                    {photo.badge}
+                  </span>
+                  <figcaption className="absolute inset-x-3 bottom-2.5 text-[11px] font-extrabold leading-snug text-white">
+                    {photo.caption}
+                  </figcaption>
+                </motion.figure>
               ))}
             </div>
 
+            {/* Bottom Row: WRO / WROBd + IRO + Team Minions Bronze Medal Spotlight */}
+            <div className="grid gap-3 lg:grid-cols-[1fr_1fr_0.95fr]">
+              {slide.contests.map((contest, idx) => {
+                const isFirst = idx === 0;
+                return (
+                  <article
+                    key={contest.name}
+                    className="cj-surface relative flex flex-col justify-between overflow-hidden p-4"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-y-0 left-0 w-1.5 ${
+                        isFirst ? "bg-[#6654ec]" : "bg-[#196da8]"
+                      }`}
+                    />
+                    <div className="pl-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase tracking-wider ${
+                            isFirst ? "text-[#6654ec]" : "text-[#196da8]"
+                          }`}
+                        >
+                          <Trophy className="h-3.5 w-3.5 text-[#d98a00]" aria-hidden="true" />
+                          {contest.shortName}
+                        </span>
+                        <span className="rounded-full bg-[#f5f4fc] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#646582]">
+                          {contest.ageRange}
+                        </span>
+                      </div>
+                      <h2 className="mt-1.5 font-display text-base font-extrabold leading-snug text-[#252448] sm:text-lg">
+                        {contest.name}
+                      </h2>
+                      <p className="mt-1 text-xs font-semibold leading-relaxed text-[#646582]">
+                        {contest.focus}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+
+              {/* Team Minions WRO Bangladesh 2026 Bronze Medal Highlight Card */}
+              <article className="cj-surface-elevated relative flex items-center gap-3.5 overflow-hidden p-3.5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ffcb55] via-[#ff667e] to-[#6654ec]"
+                />
+                <div className="relative h-[108px] w-[88px] shrink-0 overflow-hidden rounded-2xl border border-[#252448]/10 bg-[#f5f4fc] shadow-xs">
+                  <Image
+                    src="/images/contests/wro-2026-1.jpg"
+                    alt="Team Minions winning Bronze Medal at World Robot Olympiad Bangladesh 2026 National Round"
+                    fill
+                    sizes="96px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#fff8e6] px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#b86f00]">
+                    <Trophy className="h-3 w-3" aria-hidden="true" />
+                    WROBd 2026 Bronze
+                  </span>
+                  <h2 className="mt-1 font-display text-base font-extrabold leading-tight text-[#252448]">
+                    Team Minions
+                  </h2>
+                  <p className="mt-1 text-[11px] font-semibold leading-snug text-[#646582]">
+                    Bronze Medalists at WRO Bangladesh 2026 National Round — RoboMission Elementary!
+                  </p>
+                </div>
+              </article>
+            </div>
+
             {slide.contestNote && (
-              <p className="rounded-2xl bg-[#ecfbf5] px-4 py-2.5 text-xs font-extrabold text-[#11694b]">
+              <p className="rounded-2xl bg-[#ecfbf5] px-4 py-2 text-xs font-extrabold text-[#11694b]">
                 {slide.contestNote}
               </p>
             )}
