@@ -1,0 +1,641 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Code2,
+  Cpu,
+  ExternalLink,
+  Globe2,
+  GraduationCap,
+  MapPin,
+  Trophy,
+} from "lucide-react";
+import { COURSE_META, type SlideDefinition } from "@/data/slides";
+import {
+  EASE_EXPO,
+  MaskedHeadline,
+  MediaStageFrame,
+} from "@/components/motion/CinematicMotion";
+import { SenseThinkActDemo } from "./SenseThinkActDemo";
+import { RobotQuizSlide, type QuizAnswerState } from "./RobotQuizSlide";
+import { FundamentalsAnatomy } from "./FundamentalsAnatomy";
+import { KitExhibitSlide } from "./KitExhibitSlide";
+import { ProjectCinemaReel } from "./ProjectCinemaReel";
+import { CurriculumRoadmap } from "./CurriculumRoadmap";
+import { RoadmapBenefitsSlide } from "./RoadmapBenefitsSlide";
+import { BuildABotFinale } from "./BuildABotFinale";
+
+interface SlideRendererProps {
+  slide: SlideDefinition;
+  lowGpuMode: boolean;
+  quizAnswers: Record<string, QuizAnswerState>;
+  onQuizAnswer: (cardId: string, guessIsRobot: boolean, actualIsRobot: boolean) => void;
+  onQuizReset: (cardIds: string[]) => void;
+  totalQuizQuestions: number;
+  totalCorrectAllRounds: number;
+  totalAnsweredAllRounds: number;
+  onStartDeck: () => void;
+}
+
+function SlideEditorialHeader({
+  slide,
+  compact = false,
+}: {
+  slide: SlideDefinition;
+  compact?: boolean;
+}) {
+  return (
+    <header className={`flex flex-col gap-1 ${compact ? "mb-2.5" : "mb-3.5"}`}>
+      <div className="flex items-center gap-2.5">
+        <span
+          className="h-2 w-2 rounded-full"
+          style={{ backgroundColor: slide.camera.accentHex }}
+          aria-hidden="true"
+        />
+        <span className="cj-micro text-[#646582]">
+          {String(slide.id).padStart(2, "0")} — {slide.eyebrow}
+        </span>
+      </div>
+      <div className="flex flex-col gap-1 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
+        <MaskedHeadline
+          id="active-slide-heading"
+          lines={[slide.title]}
+          className="cj-display-slide shrink-0 text-[clamp(26px,3.25vw,46px)]"
+        />
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.1, ease: EASE_EXPO }}
+          className="max-w-sm text-xs font-semibold leading-relaxed text-[#646582] sm:text-sm lg:text-right"
+        >
+          {slide.subtitle}
+        </motion.p>
+      </div>
+    </header>
+  );
+}
+
+export function SlideRenderer({
+  slide,
+  lowGpuMode,
+  quizAnswers,
+  onQuizAnswer,
+  onQuizReset,
+  totalQuizQuestions,
+  totalCorrectAllRounds,
+  totalAnsweredAllRounds,
+  onStartDeck,
+}: SlideRendererProps) {
+  /* =========================================================================
+   * SLIDE 1: FULL-BLEED INSET CINEMA HERO
+   * ========================================================================= */
+  if (slide.kind === "cover") {
+    return (
+      <div className="mx-auto flex w-full max-w-[1380px] 2xl:max-w-[1600px] flex-1 flex-col justify-center px-3 sm:px-5 lg:px-6">
+        <section
+          aria-labelledby="active-slide-heading"
+          className="relative flex w-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#252448]/10 bg-[#fbfbff] shadow-[0_24px_64px_rgba(37,36,72,0.12)] sm:rounded-[32px] md:h-[calc(100dvh-116px)] md:max-h-[860px]"
+        >
+          {/* Desktop full-bleed real robotics lab photograph */}
+          <motion.div
+            initial={lowGpuMode ? { opacity: 1 } : { scale: 1.06, opacity: 0.9 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.0, ease: EASE_EXPO }}
+            className="absolute inset-0 hidden md:block"
+          >
+            <Image
+              src="/images/brand/cj-robo-lab-hero.jpg"
+              alt="Creative Juniors students and mentors gathered around a lab table assembling yellow-wheeled Arduino robot cars with laptops and jumper wires"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[72%_center]"
+            />
+          </motion.div>
+
+          {/* Crisp daylight directional scrim — keeps left text >=12:1 while right photo pops richly */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden md:block"
+            style={{
+              background:
+                "linear-gradient(100deg, rgba(251,251,255,0.99) 0%, rgba(251,251,255,0.97) 35%, rgba(251,251,255,0.74) 49%, rgba(251,251,255,0.06) 68%, rgba(251,251,255,0) 100%)",
+            }}
+          />
+
+          {/* Mobile crisp top real-photo showcase banner (zero washed-out haze!) */}
+          <div className="relative h-[220px] w-full overflow-hidden bg-[#efeff8] md:hidden">
+            <Image
+              src="/images/brand/cj-robo-lab-hero.jpg"
+              alt="Creative Juniors students and mentors gathered around a lab table assembling yellow-wheeled Arduino robot cars with laptops and jumper wires"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#fbfbff] to-transparent"
+            />
+          </div>
+
+          {/* Hero Copy Stack — Anchored Left with Generous Breathing Room */}
+          <div className="relative z-10 flex flex-1 flex-col justify-center px-6 py-6 sm:px-10 md:max-w-[54%] lg:px-14">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_EXPO }}
+              className="mb-3.5 inline-flex w-fit items-center gap-2 rounded-full border border-[#252448]/10 bg-white/95 px-3.5 py-1.5 shadow-xs"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#ff667e]" aria-hidden="true" />
+              <span className="cj-micro text-[#252448]">
+                {slide.eyebrow}
+              </span>
+            </motion.div>
+
+            <MaskedHeadline
+              id="active-slide-heading"
+              lines={["Don't Just Play", "With Robots.", "Build Your Own."]}
+              className="cj-display-hero text-[clamp(34px,4.8vw,68px)]"
+              delay={0.08}
+            />
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.22, ease: EASE_EXPO }}
+              className="mt-3.5 max-w-[36ch] text-sm font-semibold leading-relaxed text-[#4b4c6b] sm:text-base lg:text-[17px]"
+            >
+              {slide.subtitle}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.32, ease: EASE_EXPO }}
+              className="mt-5 flex flex-wrap items-center gap-3.5"
+            >
+              <button
+                type="button"
+                onClick={onStartDeck}
+                className="cj-btn-primary group min-h-12 w-full justify-between pl-6 pr-2.5 py-2 font-display text-base sm:w-auto sm:justify-center"
+              >
+                <span>Start Orientation</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#5242d3] transition-transform duration-200 group-hover:translate-x-0.5">
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </button>
+
+              <span className="hidden items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 font-mono text-[11px] font-bold text-[#646582] backdrop-blur-sm sm:inline-flex">
+                <kbd className="rounded bg-[#f1efff] px-1.5 py-0.5 text-[#5242d3]">→</kbd>
+                or
+                <kbd className="rounded bg-[#f1efff] px-1.5 py-0.5 text-[#5242d3]">Space</kbd>
+                to advance
+              </span>
+            </motion.div>
+          </div>
+
+          {/* Quiet Bottom Stat Strip Pinned Inside the Inset Cinema Frame */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.42, ease: EASE_EXPO }}
+            className="relative z-10 border-t border-[#252448]/10 bg-white/90 px-6 py-3.5 backdrop-blur-md sm:px-10 lg:px-14"
+          >
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
+              {[
+                { label: "Duration", val: `${COURSE_META.duration} · ${COURSE_META.totalClasses} Classes` },
+                { label: "Projects", val: "4 Real Robots" },
+                { label: "Coding Track", val: COURSE_META.codingTracks },
+                { label: "Ages", val: COURSE_META.ageGroup },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+                  <dt className="cj-micro text-[#646582]">{stat.label}</dt>
+                  <dd className="font-display text-sm font-extrabold text-[#252448] sm:text-base">
+                    {stat.val}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </motion.div>
+        </section>
+      </div>
+    );
+  }
+
+  /* =========================================================================
+   * SLIDES 2–17: SHARED MAX-WIDTH GALLERY CANVAS
+   * ========================================================================= */
+  return (
+    <div className="mx-auto flex w-full max-w-[1260px] 2xl:max-w-[1520px] flex-col justify-center px-4 py-1 sm:px-6 lg:px-8">
+      {/* SLIDE 2: ABOUT CREATIVE JUNIORS — Asymmetric Editorial Magazine Spread */}
+      {slide.kind === "about" && (
+        <div className="relative grid items-center gap-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-10">
+          {/* Giant subtle ghost chapter numeral */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-4 -top-8 font-display text-[150px] font-extrabold leading-none tracking-tighter text-[#6654ec]/[0.055] select-none"
+          >
+            02
+          </span>
+
+          <div className="relative z-10 flex flex-col gap-5">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#ff667e]" aria-hidden="true" />
+                <span className="cj-micro text-[#646582]">{slide.eyebrow}</span>
+              </div>
+              <MaskedHeadline
+                id="active-slide-heading"
+                lines={["Small Steps.", "Big Confidence."]}
+                className="cj-display-slide mt-2 text-[clamp(36px,4.5vw,60px)]"
+              />
+            </div>
+
+            {slide.vision && (
+              <blockquote className="border-l-[3px] border-[#6654ec] pl-4">
+                <p className="cj-micro text-[#6654ec]">Our Vision</p>
+                <p className="mt-1.5 font-display text-lg font-bold leading-snug text-[#252448] sm:text-xl">
+                  {slide.vision}
+                </p>
+              </blockquote>
+            )}
+
+            {slide.mission && (
+              <div>
+                <p className="cj-micro text-[#646582]">Our Mission</p>
+                <p className="mt-1.5 max-w-[50ch] text-sm font-semibold leading-relaxed text-[#4b4c6b] sm:text-base">
+                  {slide.mission}
+                </p>
+              </div>
+            )}
+
+            {slide.communityTags && (
+              <div className="border-t border-[#252448]/10 pt-4">
+                <div className="mb-2.5 flex items-center gap-2">
+                  <Globe2 className="h-4 w-4 text-[#ff667e]" aria-hidden="true" />
+                  <span className="cj-micro text-[#252448]">
+                    Bangladesh Robotics Community
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {slide.communityTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#252448]/12 bg-white px-3 py-1 text-xs font-extrabold text-[#252448] shadow-[0_2px_8px_rgba(37,36,72,0.04)]"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#6654ec]" aria-hidden="true" />
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <MediaStageFrame
+            slotId="brand-cj-about"
+            lowGpuMode={lowGpuMode}
+            badge="CREATIVE JUNIORS · ROBO CAMP"
+            caption="Hands-on Arduino & sensor mentoring backed by Creative IT Institute — from classroom camps to WROBd & RoboKickers."
+            aspectClass="aspect-[4/3] lg:aspect-auto lg:h-[465px]"
+          />
+        </div>
+      )}
+
+      {/* SLIDE 3: MENTOR PORTFOLIO — Editorial Magazine Feature Portrait Spread */}
+      {slide.kind === "mentor" && slide.mentor && (
+        <div className="relative grid items-center gap-5 lg:grid-cols-[0.68fr_1.32fr] lg:gap-8">
+          {/* Giant subtle ghost chapter numeral matching Slide 2 */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-4 -top-8 font-display text-[150px] font-extrabold leading-none tracking-tighter text-[#6654ec]/[0.055] select-none"
+          >
+            03
+          </span>
+
+          {/* Left Column: Crisp Portrait + Quick Stats & Verified Links */}
+          <div className="relative z-10 flex flex-col gap-3">
+            <MediaStageFrame
+              slotId="mentor-azmain-portrait"
+              lowGpuMode={lowGpuMode}
+              imageClassName="object-top"
+              caption="WRO Asia-Pacific Bronze Medalist · Team Blueprint"
+              aspectClass="aspect-square max-h-[340px] sm:max-h-[355px] w-full"
+            />
+
+            {/* Editorial Quick Stats + Social Links Bar */}
+            <div className="cj-surface flex flex-col gap-2.5 p-3.5">
+              <div className="grid grid-cols-2 divide-x divide-[#252448]/10 text-center">
+                <div className="pr-2">
+                  <p className="font-display text-lg font-extrabold leading-none text-[#6654ec]">
+                    59+
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#646582]">
+                    GitHub Repos
+                  </p>
+                </div>
+                <div className="pl-2">
+                  <p className="font-display text-lg font-extrabold leading-none text-[#ff667e]">
+                    25 Countries
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#646582]">
+                    WRO Asia-Pacific
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 border-t border-[#252448]/10 pt-2.5">
+                <a
+                  href={slide.mentor.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cj-btn-ghost min-h-9 px-3 py-1.5 font-mono text-[11px] font-bold"
+                >
+                  <span>GitHub</span>
+                  <ExternalLink className="h-3 w-3 text-[#6654ec]" aria-hidden="true" />
+                </a>
+                <a
+                  href={slide.mentor.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cj-btn-ghost min-h-9 px-3 py-1.5 font-mono text-[11px] font-bold"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalLink className="h-3 w-3 text-[#6654ec]" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Verified Bio, 3 Highlight Cards & Core Skill Badges */}
+          <div className="relative z-10 flex flex-col gap-3.5">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#6654ec]" aria-hidden="true" />
+                  <span className="cj-micro text-[#646582]">03 — {slide.eyebrow}</span>
+                </span>
+                <span className="inline-flex items-center rounded-full border border-[#6654ec]/25 bg-[#f1efff] px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#5242d3]">
+                  {slide.mentor.role}
+                </span>
+              </div>
+
+              <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <MaskedHeadline
+                  id="active-slide-heading"
+                  lines={[slide.mentor.name]}
+                  className="cj-display-slide text-[clamp(30px,3.8vw,50px)]"
+                />
+                <span className="font-sans text-xs font-bold text-[#646582] sm:text-sm">
+                  ({slide.mentor.fullName})
+                </span>
+              </div>
+
+              <p className="mt-1 flex items-start gap-1.5 font-mono text-[11px] font-bold text-[#646582]">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff667e]" aria-hidden="true" />
+                <span>{slide.mentor.locationEducation}</span>
+              </p>
+            </div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.1, ease: EASE_EXPO }}
+              className="border-l-[3px] border-[#6654ec] pl-4 text-xs font-semibold leading-relaxed text-[#2c2c50] sm:text-sm"
+            >
+              {slide.mentor.bio}
+            </motion.p>
+
+            {/* 3 Crisp Achievement & Experience Highlight Cards */}
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              {slide.mentor.highlights.map((item, idx) => {
+                const iconMeta =
+                  item.key === "wro"
+                    ? {
+                        Icon: Trophy,
+                        bg: "bg-[#fff8e6]",
+                        fg: "text-[#c47a00]",
+                      }
+                    : item.key === "mentor"
+                      ? {
+                          Icon: GraduationCap,
+                          bg: "bg-[#fff0f3]",
+                          fg: "text-[#e84b66]",
+                        }
+                      : {
+                          Icon: Code2,
+                          bg: "bg-[#f1efff]",
+                          fg: "text-[#5242d3]",
+                        };
+                const HighlightIcon = iconMeta.Icon;
+                return (
+                  <motion.article
+                    key={item.key}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.42,
+                      delay: 0.14 + idx * 0.06,
+                      ease: EASE_EXPO,
+                    }}
+                    className="cj-surface flex flex-col gap-1.5 p-3.5"
+                  >
+                    <span
+                      className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${iconMeta.bg} ${iconMeta.fg}`}
+                    >
+                      <HighlightIcon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <h2 className="font-display text-[13px] font-extrabold leading-snug text-[#252448] sm:text-sm">
+                      {item.title}
+                    </h2>
+                    <p className="text-[11px] font-semibold leading-relaxed text-[#646582] sm:text-xs">
+                      {item.detail}
+                    </p>
+                  </motion.article>
+                );
+              })}
+            </div>
+
+            {/* Core Skill Badges */}
+            <div className="border-t border-[#252448]/10 pt-3">
+              <div className="mb-2 flex items-center gap-1.5">
+                <Cpu className="h-3.5 w-3.5 text-[#6654ec]" aria-hidden="true" />
+                <span className="cj-micro text-[#252448]">Core Robotics &amp; Engineering Stack</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {slide.mentor.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-[#252448]/12 bg-white px-2.5 py-1 font-mono text-[10px] font-extrabold text-[#252448] shadow-[0_2px_6px_rgba(37,36,72,0.04)] sm:text-[11px]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SLIDE 4: WHAT IS A ROBOT? (LIVE ROBOT PLAYGROUND + HUMAN BODY MAP) */}
+      {slide.kind === "sense-think-act" && (
+        <>
+          <SlideEditorialHeader slide={slide} compact />
+          <SenseThinkActDemo />
+        </>
+      )}
+
+      {/* SLIDES 5 & 6: QUIZ ROBOT OR NOT */}
+      {slide.kind === "quiz" && slide.quizRound && slide.quizCards && (
+        <>
+          <SlideEditorialHeader slide={slide} compact />
+          <RobotQuizSlide
+            round={slide.quizRound}
+            cards={slide.quizCards}
+            answers={quizAnswers}
+            onAnswer={onQuizAnswer}
+            onResetRound={onQuizReset}
+            totalQuizQuestions={totalQuizQuestions}
+            totalCorrectAllRounds={totalCorrectAllRounds}
+            totalAnsweredAllRounds={totalAnsweredAllRounds}
+            onAdvanceSlide={onStartDeck}
+          />
+        </>
+      )}
+
+      {/* SLIDE 7: CORE FUNDAMENTALS — Interactive "Build vs. Break" Robot Cutaway */}
+      {slide.kind === "fundamentals" && slide.pillars && (
+        <>
+          <SlideEditorialHeader slide={slide} compact />
+          <FundamentalsAnatomy pillars={slide.pillars} />
+        </>
+      )}
+
+      {/* SLIDES 8–11: HARDWARE KIT EXHIBITS 1–4 */}
+      {slide.kind === "kit" && slide.kitItems && slide.kitMediaId && (
+        <>
+          <SlideEditorialHeader slide={slide} />
+          <KitExhibitSlide
+            exhibitNumber={slide.kitNumber ?? 1}
+            mediaId={slide.kitMediaId}
+            accentHex={slide.camera.accentHex}
+            lowGpuMode={lowGpuMode}
+            kitItems={slide.kitItems}
+          />
+        </>
+      )}
+
+      {/* SLIDE 12: POWER, MEASUREMENTS & SAFETY (EXHIBIT 5) */}
+      {slide.kind === "safety" && slide.safetyBlocks && (
+        <>
+          <SlideEditorialHeader slide={slide} />
+          <KitExhibitSlide
+            exhibitNumber={5}
+            mediaId="comp-power-multimeter"
+            accentHex={slide.camera.accentHex}
+            lowGpuMode={lowGpuMode}
+            safetyBlocks={slide.safetyBlocks}
+          />
+        </>
+      )}
+
+      {/* SLIDE 13: PROJECT SHOWCASE — INTERACTIVE CINEMA REEL */}
+      {slide.kind === "projects" && slide.projects && (
+        <>
+          <SlideEditorialHeader slide={slide} compact />
+          <ProjectCinemaReel projects={slide.projects} />
+        </>
+      )}
+
+      {/* SLIDE 14: INTERACTIVE 8-WEEK / 16-CLASS JOURNEY */}
+      {slide.kind === "journey" && slide.curriculumWeeks && (
+        <>
+          <SlideEditorialHeader slide={slide} compact />
+          <CurriculumRoadmap weeks={slide.curriculumWeeks} />
+        </>
+      )}
+
+      {/* SLIDE 15: WHY THIS COURSE & 3-STEP ASCENDING STAIRCASE */}
+      {slide.kind === "roadmap" &&
+        slide.benefits &&
+        slide.studentImpacts &&
+        slide.roadmapLevels && (
+          <>
+            <SlideEditorialHeader slide={slide} compact />
+            <RoadmapBenefitsSlide
+              benefits={slide.benefits}
+              studentImpacts={slide.studentImpacts}
+              roadmapLevels={slide.roadmapLevels}
+            />
+          </>
+        )}
+
+      {/* SLIDE 16: REPUTED ROBOTICS CONTESTS — Full-Width Competition Editorial Split */}
+      {slide.kind === "contests" && slide.contests && (
+        <>
+          <SlideEditorialHeader slide={slide} compact />
+          <div className="flex flex-col gap-3.5">
+            {/* Dual Real Competition Photography Showcase */}
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <MediaStageFrame
+                slotId="contest-wro"
+                lowGpuMode={lowGpuMode}
+                badge="WRO / WROBd"
+                caption="World Robot Olympiad — Autonomous Mission Arenas"
+                aspectClass="h-[195px] w-full sm:h-[220px] 2xl:h-[280px]"
+              />
+              <MediaStageFrame
+                slotId="contest-cj-robokickers"
+                lowGpuMode={lowGpuMode}
+                badge="CREATIVE JUNIORS · ROBOKICKERS"
+                caption="Creative Juniors Robo Camp & RoboKickers — Live Soccer-Bot & Line-Follower Arenas"
+                imageClassName="object-[center_72%]"
+                aspectClass="h-[195px] w-full sm:h-[220px] 2xl:h-[280px]"
+              />
+            </div>
+
+            {/* Clean 4-Column Typographic Contest Index */}
+            <div className="cj-surface grid divide-y divide-[#252448]/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+              {slide.contests.map((contest) => (
+                <article key={contest.name} className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#6654ec]">
+                      <Trophy className="h-3.5 w-3.5 text-[#d98a00]" aria-hidden="true" />
+                      {contest.shortName}
+                    </span>
+                    <span className="font-mono text-[10px] font-bold text-[#646582]">
+                      {contest.ageRange}
+                    </span>
+                  </div>
+                  <h2 className="mt-1.5 font-display text-base font-extrabold leading-snug text-[#252448]">
+                    {contest.name}
+                  </h2>
+                  <p className="mt-1 text-xs font-semibold leading-relaxed text-[#646582]">
+                    {contest.focus}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            {slide.contestNote && (
+              <p className="rounded-2xl bg-[#ecfbf5] px-4 py-2.5 text-xs font-extrabold text-[#11694b]">
+                {slide.contestNote}
+              </p>
+            )}
+          </div>
+        </>
+      )}
+
+      {/* SLIDE 17: FINALE MINI-GAME + Q&A */}
+      {slide.kind === "finale" && (
+        <>
+          <SlideEditorialHeader slide={slide} compact />
+          <BuildABotFinale />
+        </>
+      )}
+    </div>
+  );
+}

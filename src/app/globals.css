@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Creative Juniors bright daylight palette */
+  --bg-canvas: #fbfbff;
+  --surface: #ffffff;
+  --surface-subtle: #f5f4fc;
+  --border: rgba(37, 36, 72, 0.09);
+  --border-strong: rgba(37, 36, 72, 0.16);
+  --shadow-soft: 0 4px 16px rgba(37, 36, 72, 0.06), 0 1px 2px rgba(37, 36, 72, 0.04);
+  --shadow-elevated: 0 16px 40px rgba(37, 36, 72, 0.09), 0 2px 6px rgba(37, 36, 72, 0.04);
+  --shadow-pill: 0 8px 28px rgba(37, 36, 72, 0.1), 0 1px 2px rgba(37, 36, 72, 0.05);
+
+  /* Deep warm navy typography */
+  --navy: #252448;
+  --ink: #2c2c50;
+  --body: #646582;
+
+  /* Official Creative Juniors brand accents (used with discipline) */
+  --violet: #6654ec;
+  --violet-dark: #5242d3;
+  --violet-tint: #f1efff;
+  --coral: #ff667e;
+  --coral-dark: #e84b66;
+  --coral-tint: #fff0f3;
+  --yellow: #ffcb55;
+  --yellow-tint: #fff8e6;
+  --mint: #a1eecf;
+  --mint-deep: #147a57;
+  --mint-tint: #ecfbf5;
+  --sky: #a9e2ff;
+  --sky-deep: #196da8;
+  --sky-tint: #eef8ff;
+
+  /* Emil Kowalski + MotionSites easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-display: var(--font-baloo-da-2), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100%;
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(102, 84, 236, 0.2);
+  color: var(--navy);
+}
+
+/* Accessible high-contrast focus indicator */
+:where(a:any-link, button, [tabindex="0"], summary, input, select):focus-visible {
+  outline: 2.5px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Unified frosted light glass material for floating chrome & overlays */
+.cj-glass-pill {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 0 0 1px rgba(37, 36, 72, 0.08),
+    0 10px 30px rgba(37, 36, 72, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Editorial crisp light surface (replaces bulky double-bordered cards) */
+.cj-surface {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.cj-surface-elevated {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Editorial micro-label */
+.cj-micro {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial display typography scale */
+.cj-display-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: var(--navy);
+}
+
+.cj-display-slide {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  color: var(--navy);
+}
+
+/* Physical pill buttons — Emil Kowalski tactile scale(0.97) on press + explicit property transitions */
+.cj-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 9999px;
+  background: var(--violet);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow:
+    0 1px 2px rgba(37, 36, 72, 0.12),
+    0 6px 18px rgba(102, 84, 236, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    box-shadow 200ms var(--ease-out);
+  cursor: pointer;
+}
+
+.cj-btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+.cj-btn-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  background: var(--coral);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow:
+    0 1px 2px rgba(37, 36, 72, 0.12),
+    0 6px 18px rgba(255, 102, 126, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    box-shadow 200ms var(--ease-out);
+  cursor: pointer;
+}
+
+.cj-btn-coral:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+.cj-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--navy);
+  font-weight: 700;
+  border: 1px solid var(--border);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  cursor: pointer;
+}
+
+.cj-btn-ghost:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+/* Tactile press utility for interactive pills/cards */
+.cj-pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.cj-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+/* Gate hover lifts to fine-pointer desktop devices only */
+@media (hover: hover) and (pointer: fine) {
+  .cj-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--violet-dark);
+    box-shadow:
+      0 2px 4px rgba(37, 36, 72, 0.14),
+      0 10px 24px rgba(82, 66, 211, 0.34),
+      inset 0 1px 1px rgba(255, 255, 255, 0.38);
+  }
+
+  .cj-btn-coral:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--coral-dark);
+    box-shadow:
+      0 2px 4px rgba(37, 36, 72, 0.14),
+      0 10px 24px rgba(232, 75, 102, 0.36),
+      inset 0 1px 1px rgba(255, 255, 255, 0.38);
+  }
+
+  .cj-btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: rgba(102, 84, 236, 0.35);
+    background: var(--violet-tint);
+    color: var(--violet-dark);
+  }
+
+  .cj-hover-lift {
+    transition: transform 240ms var(--ease-out), border-color 200ms ease;
+  }
+
+  .cj-hover-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Subtle SVG fractal paper-grain overlay unifying photography & daylight surfaces */
+.cj-paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Native <dialog> Overview modal */
+dialog.overview-dialog {
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(94vw, 1180px);
+  max-height: 86vh;
+  margin: auto;
+  box-shadow: 0 28px 80px rgba(37, 36, 72, 0.22);
+}
+
+dialog.overview-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.overview-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.overview-dialog::backdrop {
+  background: rgba(37, 36, 72, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+/* Low-GPU / Reduced-Motion Daylight Studio Fallback */
+.css3d-pastel-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.css3d-dot-grid {
+  position: absolute;
+  inset: -10%;
+  background-image: radial-gradient(rgba(102, 84, 236, 0.1) 1.25px, transparent 1.25px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, rgba(0, 0, 0, 0.45), transparent 95%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .css3d-dot-grid {
+    transition: transform 650ms var(--ease-expo);
+  }
+}
+
+/* 3D Quiz Flip Card Utilities */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flip-card-inner {
+    transition: transform 540ms var(--ease-expo);
+  }
+}
+
+.flip-card-inner[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* GPU-only hotspot pulse ring for real-robot photo explorer */
+@keyframes cj-hotspot-pulse {
+  0% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+.cj-hotspot-ring {
+  animation: cj-hotspot-pulse 1.9s var(--ease-expo) infinite;
+}
+
+/* GPU-only confetti burst keyframes */
+@keyframes cj-confetti-pop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.9) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(0.6) rotate(var(--rot));
+  }
+}
+
+.cj-confetti-piece {
+  animation: cj-confetti-pop 760ms var(--ease-expo) forwards;
+}
+
+/* Strict reduced-motion collapse: drop movement, preserve calm opacity cues */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .cj-hover-lift:hover {
+    transform: none !important;
+  }
+
+  .cj-confetti-piece {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .cj-hotspot-ring {
+    animation: none !important;
+    opacity: 0.35 !important;
+    transform: scale(1.35) !important;
+  }
+
+  .flip-card-inner {
+    transition: none !important;
+  }
+}
+
+/* Touch horizontal swipe support while preserving vertical scrolling */
+.deck-swipe-surface {
+  touch-action: pan-y;
+}

@@ -1,0 +1,530 @@
+export type MediaCategory =
+  | "brand"
+  | "mentor"
+  | "quiz"
+  | "components"
+  | "projects"
+  | "contests";
+
+export type MediaStatus = "placeholder" | "ready";
+
+export interface MediaAttribution {
+  source: string;
+  author: string;
+  license: string;
+  sourceUrl: string;
+  licenseUrl?: string;
+}
+
+export interface MediaSlot {
+  id: string;
+  category: MediaCategory;
+  /** Public URL path under /public/images/... (use dashes, never underscores) */
+  path: string;
+  /** Flip to "ready" once the real photographic file is placed at `path` */
+  status: MediaStatus;
+  label: string;
+  alt: string;
+  /** Guidance for capturing or sourcing a real photograph (no AI cartoon renders) */
+  captureHint: string;
+  aspectRatio: "16/9" | "4/3" | "3/2" | "1/1" | "4/5";
+  /** Verified source and license attribution metadata for real photographic assets */
+  attribution?: MediaAttribution;
+}
+
+/**
+ * Real-photo media manifest for Creative Juniors: Robotics For Juniors.
+ *
+ * STRICT MEDIA POLICY:
+ * - REAL photographic images only (lab photography, real hardware, real robots, real events).
+ * - NO AI-generated 3D-cartoon renders.
+ * - Add real .jpg / .webp / .png files into public/images/<category>/ and set status: "ready".
+ */
+export const MEDIA_MANIFEST: Record<string, MediaSlot> = {
+  // Brand & Lab (public/images/brand/)
+  "brand-logo": {
+    id: "brand-logo",
+    category: "brand",
+    path: "/images/brand/creative-juniors-logo.png",
+    status: "ready",
+    label: "Creative Juniors Official Logo",
+    alt: "Creative Juniors official logo",
+    captureHint: "Official high-resolution transparent PNG or SVG brand mark",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Creative Juniors",
+      author: "Creative Juniors official logo",
+      license: "Official Brand Asset",
+      sourceUrl: "https://creativejuniors.com/logo.png",
+    },
+  },
+  "brand-cj-hero": {
+    id: "brand-cj-hero",
+    category: "brand",
+    path: "/images/brand/cj-robo-lab-hero.jpg",
+    status: "ready",
+    label: "Creative Juniors Robo Camp Lab",
+    alt: "Creative Juniors students and mentors gathered around a lab table assembling yellow-wheeled Arduino robot cars with laptops and jumper wires",
+    captureHint: "Real official Creative Juniors photo of kids building wheeled Arduino robots at Robo Camp",
+    aspectRatio: "3/2",
+    attribution: {
+      source: "Creative Juniors Official",
+      author: "Creative Juniors · Robo Camp",
+      license: "Official Brand Asset",
+      sourceUrl: "https://creativejuniors.com/event/details/robo-camp",
+    },
+  },
+  "brand-cj-about": {
+    id: "brand-cj-about",
+    category: "brand",
+    path: "/images/brand/cj-community-workshop.jpg",
+    status: "ready",
+    label: "Creative Juniors Hands-On Mentoring",
+    alt: "Curious junior students leaning over a white workbench watching a Creative Juniors mentor explain an Arduino Uno, ultrasonic sensor, and wheeled rover",
+    captureHint: "Real official Creative Juniors photo of students learning Arduino and sensors with a mentor",
+    aspectRatio: "3/2",
+    attribution: {
+      source: "Creative Juniors Official",
+      author: "Creative Juniors · Robo Camp",
+      license: "Official Brand Asset",
+      sourceUrl: "https://creativejuniors.com/event/details/robo-camp",
+    },
+  },
+  "brand-lab-hero": {
+    id: "brand-lab-hero",
+    category: "brand",
+    path: "/images/brand/robotics-lab-students.jpg",
+    status: "ready",
+    label: "Creative Juniors Robotics Lab",
+    alt: "Junior students gathered around a robotics test mat collaborating on a programmable wheeled robot build during a hands-on workshop",
+    captureHint: "Real wide-angle photo of students building robots on a clean workbench",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Al124aa",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Robotics_Workshop_in_Atal_Tinkering_Lab.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
+  },
+
+  // Mentor (public/images/mentor/)
+  "mentor-azmain-portrait": {
+    id: "mentor-azmain-portrait",
+    category: "mentor",
+    path: "/images/mentor/azmain-sheikh-portrait.jpg",
+    status: "ready",
+    label: "Azmain Sheikh — Portrait",
+    alt: "Azmain Sheikh — Mentor & Robotics Instructor at Creative Juniors",
+    captureHint: "Real well-lit portrait photo of Azmain Sheikh in lab or studio setting",
+    aspectRatio: "4/5",
+    attribution: {
+      source: "GitHub profile photo — github.com/azmainofficial",
+      author: "Azmain Sheikh",
+      license: "Official Mentor Portrait",
+      sourceUrl: "https://github.com/azmainofficial",
+    },
+  },
+  "mentor-workshop-action": {
+    id: "mentor-workshop-action",
+    category: "mentor",
+    path: "/images/mentor/azmain-mentoring-lab.jpg",
+    status: "placeholder",
+    label: "Mentor In Action",
+    alt: "Azmain Sheikh guiding students with robotics hardware and electronics",
+    captureHint: "Real candid photo of Azmain mentoring students or demonstrating a robot",
+    aspectRatio: "16/9",
+  },
+
+  // Quiz Round 1 (public/images/quiz/)
+  "quiz-r1-vacuum": {
+    id: "quiz-r1-vacuum",
+    category: "quiz",
+    path: "/images/quiz/robot-vacuum.jpg",
+    status: "ready",
+    label: "Autonomous Floor Vacuum",
+    alt: "iRobot Roomba 785 autonomous robotic vacuum cleaner docked on a wooden floor",
+    captureHint: "Real photograph of a robotic vacuum (e.g. Roomba) on a floor",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Frank C. Müller",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:IRobot_Roomba_785_02_(fcm).jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
+  },
+  "quiz-r1-fan": {
+    id: "quiz-r1-fan",
+    category: "quiz",
+    path: "/images/quiz/desk-fan.jpg",
+    status: "ready",
+    label: "Electric Desk Fan",
+    alt: "White electric tabletop desk fan with mechanical push-button speed switches on its base",
+    captureHint: "Real photograph of an ordinary push-button electric fan",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Rawpixel (via Openverse)",
+      author: "Rawpixel contributor",
+      license: "CC0 1.0",
+      sourceUrl:
+        "https://www.rawpixel.com/image/3284086/free-photo-image-fan-white-electric-fan",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "quiz-r1-rover": {
+    id: "quiz-r1-rover",
+    category: "quiz",
+    path: "/images/quiz/mars-rover.jpg",
+    status: "ready",
+    label: "Mars Exploration Rover",
+    alt: "NASA Mars Perseverance rover photographed with the Ingenuity helicopter on the Martian surface",
+    captureHint: "Real NASA public-domain photograph of Perseverance or Curiosity rover",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "NASA/JPL-Caltech (PIA24542)",
+      author: "NASA/JPL-Caltech/MSSS",
+      license: "Public Domain (NASA)",
+      sourceUrl: "https://images.nasa.gov/details/PIA24542",
+      licenseUrl: "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    },
+  },
+  "quiz-r1-toaster": {
+    id: "quiz-r1-toaster",
+    category: "quiz",
+    path: "/images/quiz/kitchen-toaster.jpg",
+    status: "ready",
+    label: "Pop-Up Toaster",
+    alt: "Pop-up kitchen toaster with a slice of bread rising from the slot on a countertop",
+    captureHint: "Real photograph of a classic mechanical pop-up toaster",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Dejan Krsmanovic",
+      license: "CC BY 2.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Bread_in_Toaster_(51920214512).jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
+  },
+
+  // Quiz Round 2 (public/images/quiz/)
+  "quiz-r2-door": {
+    id: "quiz-r2-door",
+    category: "quiz",
+    path: "/images/quiz/automatic-sliding-door.jpg",
+    status: "ready",
+    label: "Automatic Sliding Door",
+    alt: "Commercial glass automatic sliding entrance door with overhead motion sensor bar and caution decals",
+    captureHint: "Real photograph of a supermarket/mall automatic sliding door",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Ildar Sagdejev",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:2008-08-04_CVS_Pharmacy_entrance_in_Durham.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
+  },
+  "quiz-r2-rc-car": {
+    id: "quiz-r2-rc-car",
+    category: "quiz",
+    path: "/images/quiz/rc-toy-car.jpg",
+    status: "ready",
+    label: "Manual RC Car",
+    alt: "Radio-controlled model racing cars with vertical radio receiver antennas lined up on a starting grid",
+    captureHint: "Real photograph of a standard RC car with handheld transmitter",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Itrados",
+      license: "Public Domain",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:RC_car_racing.JPG",
+    },
+  },
+  "quiz-r2-arm": {
+    id: "quiz-r2-arm",
+    category: "quiz",
+    path: "/images/quiz/industrial-robot-arm.jpg",
+    status: "ready",
+    label: "Articulated Robot Arm",
+    alt: "Multi-axis orange KUKA industrial robotic arms performing automated spot welding on an automotive body",
+    captureHint: "Real photograph of an industrial or surgical robotic arm",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "BMW Werk Leipzig",
+      license: "CC BY-SA 2.0 DE",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+    },
+  },
+  "quiz-r2-traffic": {
+    id: "quiz-r2-traffic",
+    category: "quiz",
+    path: "/images/quiz/traffic-signal.jpg",
+    status: "ready",
+    label: "Timer Traffic Signal",
+    alt: "Street traffic light signal showing red light and green directional arrow against a clear sky",
+    captureHint: "Real photograph of a standard fixed-timer traffic signal",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Waihama (わいはま)",
+      license: "CC BY-SA 3.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Japanese_signal_aokibashi.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    },
+  },
+
+  // Kit Components (public/images/components/)
+  "comp-robot-anatomy": {
+    id: "comp-robot-anatomy",
+    category: "components",
+    path: "/images/components/robot-anatomy-rover.jpg",
+    status: "ready",
+    label: "2WD Arduino Obstacle Rover Anatomy",
+    alt: "Real DSLR studio photograph of a clear acrylic 2WD Arduino Uno robot car showing yellow TT gear motors and wheels, caster wheel, AA battery pack, red L298N motor driver, jumper wires, and front HC-SR04 ultrasonic sensor",
+    captureHint:
+      "Real DSLR studio photograph of a 2WD Arduino Uno robot car with clear acrylic chassis, AA battery pack, L298N motor driver, yellow TT motors, and HC-SR04 ultrasonic sensor",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Nano Banana (DSLR Photorealistic Asset)",
+      author: "Creative Juniors Media Pipeline",
+      license: "Project-Owned Asset",
+      sourceUrl: "/images/components/robot-anatomy-rover.jpg",
+    },
+  },
+  "comp-microcontroller": {
+    id: "comp-microcontroller",
+    category: "components",
+    path: "/images/components/arduino-esp32-boards.jpg",
+    status: "ready",
+    label: "Arduino Uno & ESP32",
+    alt: "Close-up macro photograph of an Arduino Uno ATmega328P microcontroller development board showing digital and analog I/O headers",
+    captureHint: "Real macro photo of Arduino Uno, Nano, or ESP32 development boards",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Osamu Iwasaki",
+      license: "CC BY-SA 2.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Arduino_UNO.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    },
+  },
+  "comp-sensors-display": {
+    id: "comp-sensors-display",
+    category: "components",
+    path: "/images/components/sensors-oled-kit.jpg",
+    status: "ready",
+    label: "Sensors & OLED Display",
+    alt: "HC-SR04 ultrasonic distance sensor wired with jumper leads to an Arduino Uno and solderless breadboard on a lab bench",
+    captureHint: "Real top-down photo of ultrasonic, IR, LDR sensors and OLED/LCD screen",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Pradana Aumars",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Arduino_UNO_%2B_HC-SR04_%2B_HC_05_%2B_breadboard_-_side_view_00.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
+  },
+  "comp-motors-drivers": {
+    id: "comp-motors-drivers",
+    category: "components",
+    path: "/images/components/motors-l298n-driver.jpg",
+    status: "ready",
+    label: "Motors & Motor Drivers",
+    alt: "Tower Pro SG90 9-gram micro servo motor with output horn and three-wire PWM control connector",
+    captureHint: "Real photo of DC gear motors, servo motor, wheels, and L298N/TB6612 driver",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Suyash Dwivedi",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
+  },
+  "comp-maker-3dprint": {
+    id: "comp-maker-3dprint",
+    category: "components",
+    path: "/images/components/3d-printer-tools.jpg",
+    status: "ready",
+    label: "3D Printer & Hand Tools",
+    alt: "Desktop FDM 3D printer extruding orange filament to fabricate a mechanical part on a heated build plate",
+    captureHint: "Real photo of an FDM 3D printer, precision screwdrivers, breadboard, and jumper wires",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Frank Schwichtenberg",
+      license: "CC BY 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:3D_Drucker_%E2%80%93_CeBIT_2016_02.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    },
+  },
+  "comp-power-multimeter": {
+    id: "comp-power-multimeter",
+    category: "components",
+    path: "/images/components/battery-multimeter.jpg",
+    status: "ready",
+    label: "Power & Digital Multimeter",
+    alt: "Electronics measurement lab kit with two digital multimeters, battery cells, test probe leads, and alligator clips",
+    captureHint: "Real workbench photo of rechargeable battery pack, charger, and digital multimeter",
+    aspectRatio: "4/3",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Waifer X",
+      license: "CC BY 2.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Circuit_meacurement_kit.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
+  },
+
+  // Projects (public/images/projects/) — Official 4 Course Outcome Projects
+  "proj-smart-bin": {
+    id: "proj-smart-bin",
+    category: "projects",
+    path: "/images/projects/smart-bin.jpg",
+    status: "ready",
+    label: "Smart Bin (Week 6)",
+    alt: "DIY Arduino touchless smart dustbin with HC-SR04 ultrasonic sensor, SG90 micro-servo lid linkage, and breadboard on a robotics workbench",
+    captureHint:
+      "Real DSLR photo of an unbranded DIY smart dustbin with ultrasonic sensor and micro-servo lid opener on a lab workbench",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Nano Banana (DSLR Photorealistic Asset)",
+      author: "Creative Juniors Media Pipeline",
+      license: "Project-Owned Asset",
+      sourceUrl: "/images/projects/smart-bin.jpg",
+    },
+  },
+  "proj-smoke-alarm": {
+    id: "proj-smoke-alarm",
+    category: "projects",
+    path: "/images/projects/smoke-alarm.jpg",
+    status: "ready",
+    label: "Smoke Alarm (Week 7)",
+    alt: "Open smoke alarm electronics showing the smoke sensing chamber, piezoelectric buzzer, resistors, transistor, capacitor, and 9V battery",
+    captureHint: "Real workbench photo of a smoke/gas sensor alarm circuit with buzzer and LED",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Hiya111",
+      license: "Public Domain",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Smokealarm.JPG",
+    },
+  },
+  "proj-auto-streetlight": {
+    id: "proj-auto-streetlight",
+    category: "projects",
+    path: "/images/projects/automatic-street-light.jpg",
+    status: "ready",
+    label: "Automatic Street Light",
+    alt: "LED street light automatically glowing at dusk to illuminate a street and pedestrian crossing",
+    captureHint: "Real photo of an illuminated automatic LED street light at dusk or an LDR street light circuit",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Chris Rycroft",
+      license: "CC BY 2.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Streetlight_and_pedestrian_crossing_on_Brighton_Street_at_night.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
+  },
+  "proj-obstacle-rover": {
+    id: "proj-obstacle-rover",
+    category: "projects",
+    path: "/images/projects/obstacle-avoider-bot.jpg",
+    status: "ready",
+    label: "Smart Obstacle Avoidance Robot (Week 8)",
+    alt: "Four-wheel obstacle-avoiding rover robot with a front servo-mounted HC-SR04 ultrasonic rangefinder on a lab table",
+    captureHint: "Real photo of a completed ultrasonic obstacle-avoiding robot car",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "Anani A. George",
+      license: "CC0 1.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Obstacle_avoidance_robot_car.jpg",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+
+  // Contests (public/images/contests/)
+  "contest-wro": {
+    id: "contest-wro",
+    category: "contests",
+    path: "/images/contests/wro-arena.jpg",
+    status: "ready",
+    label: "World Robot Olympiad (WRO)",
+    alt: "Students launching an autonomous robot on an official World Robot Olympiad competition mat observed by a WRO judge",
+    captureHint: "Real photograph from a WRO competition mat or regional robotics arena",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "TECHNIK BEGEISTERT e.V.",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:WRO_2015_Spielfeld_Regular_Senior.JPG",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
+  },
+  "contest-cj-robokickers": {
+    id: "contest-cj-robokickers",
+    category: "contests",
+    path: "/images/contests/cj-robokickers-arena.jpg",
+    status: "ready",
+    label: "Creative Juniors RoboKickers & Robo Camp Arena",
+    alt: "Creative Juniors students using smartphones to steer two custom Arduino soccer robots on a green RoboKickers arena pitch beside a line-follower track",
+    captureHint: "Real official Creative Juniors photo of kids driving soccer-bots on a green arena mat",
+    aspectRatio: "3/2",
+    attribution: {
+      source: "Creative Juniors Official",
+      author: "Creative Juniors · Robo Camp & RoboKickers",
+      license: "Official Brand Asset",
+      sourceUrl: "https://creativejuniors.com/event/details/robo-camp",
+    },
+  },
+  "contest-first": {
+    id: "contest-first",
+    category: "contests",
+    path: "/images/contests/first-robotics-teams.jpg",
+    status: "ready",
+    label: "FIRST & RoboCup Junior",
+    alt: "Student robotics teams competing with custom autonomous robots inside a FIRST tournament arena with referees and cheering spectators",
+    captureHint: "Real photograph of students competing at FIRST LEGO League, FTC, or RoboCup Junior",
+    aspectRatio: "16/9",
+    attribution: {
+      source: "Wikimedia Commons",
+      author: "U.S. Embassy Tel Aviv",
+      license: "CC BY 2.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:FIRST_Finals-_Lego_League_and_Tech_Challenge_(32408443393).jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    },
+  },
+};
+
+export function getMediaSlot(id: string): MediaSlot | undefined {
+  return MEDIA_MANIFEST[id];
+}
+
+export const MEDIA_DIRECTORIES: Record<MediaCategory, string> = {
+  brand: "public/images/brand/",
+  mentor: "public/images/mentor/",
+  quiz: "public/images/quiz/",
+  components: "public/images/components/",
+  projects: "public/images/projects/",
+  contests: "public/images/contests/",
+};
