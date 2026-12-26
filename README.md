@@ -1,13 +1,36 @@
 # Creative Juniors — Robotics For Juniors (17-Slide Interactive 3D Orientation)
 
-Interactive 17-slide orientation presentation for **Creative Juniors: Robotics For Juniors**, styled to match the official [creativejuniors.com](https://creativejuniors.com/) bright, joyful STEM brand identity. Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and a daylight **Three.js** studio backdrop (`next/dynamic(..., { ssr: false })` with a bright pastel Low-GPU / Reduced-Motion fallback).
+> **Developer Documentation:** Read [**DESIGN.md**](./DESIGN.md) for the complete brand palette, 17-slide architecture map, real-photo rules, and motion/3D engineering standards, and [**TOOLS_AND_SKILLS.md**](./TOOLS_AND_SKILLS.md) for exact package versions, AI playbooks/skills, and maintenance recipes.
+
+Interactive 17-slide orientation presentation for **Creative Juniors: Robotics For Juniors** (Ages 9–12 · 2 Months · 16 Classes · 4 Real Hardware Builds), styled to match the official [creativejuniors.com](https://creativejuniors.com/) bright, joyful STEM-lab brand identity. Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and a persistent SSR-safe daylight **Three.js** studio stage with a bright pastel Low-GPU / Reduced-Motion fallback.
+
+---
+
+## Documentation Index
+
+| Document | What It Covers |
+| --- | --- |
+| [**DESIGN.md**](./DESIGN.md) | Brand color tokens, anti-AI-slop rules, typography & floating chrome grid, complete 17-slide map, real-photo & Nano Banana sizing standards, Three.js + Framer Motion gotchas, and pre-push Visual QA checklist |
+| [**TOOLS_AND_SKILLS.md**](./TOOLS_AND_SKILLS.md) | Exact tech stack versions, GitHub Actions SHA-1/SHA-256 CI setup, external & custom AI skills used, and step-by-step recipes for editing slides, swapping photos, and deploying |
+
+---
+
+## Tools & Skills Summary
+
+| Category | Key Tools / Playbooks |
+| --- | --- |
+| **Core Stack** | Next.js `16.5` (App Router), React `19.3`, TypeScript `5.9`, Tailwind CSS `4.3`, Framer Motion `12.28`, Three.js `0.188`, Lucide React `1.96`, Sharp `0.35`, ESLint `9.39` |
+| **Design & Motion Skills** | `motionsites-web-builder` (editorial gallery composition & 10-point visual QA), Emil Kowalski Motion Suite (`emil-design-eng`, `animate`, `choreograph`, `animation-performance`, `review-animations`, `improve-animations`, `fix-layout-shift`) |
+| **Custom Project Skills** | `web-dev-slide-architecture`, `ai-token-and-context-engineering`, `ai-web-design-kids-edtech`, `cool-3d-web-animations`, `real-media-and-nano-banana-pipeline`, `interactive-kids-classroom-games` |
+| **Platform & Media Tools** | `modern-web-guidance`, `context7-mcp`, Nano Banana DSLR hardware pipeline, Wikimedia Commons / NASA / Creative Juniors official real photography |
+| **CI/CD & Hosting** | Node 22 LTS, GitHub Actions universal SHA-1/SHA-256 workflow (`.github/workflows/ci.yml`), Vercel (`vercel.json`) |
 
 ---
 
 ## Quick Start (Local Development)
 
 ### Prerequisites
-- Node.js `>= 20 < 27` (CI & Vercel target Node 22 LTS)
+- Node.js `>= 20 < 27` (CI & Vercel target **Node 22 LTS**)
 - npm `>= 10`
 
 ### Install & Run
@@ -16,13 +39,13 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser (or jump straight to any slide via `#slide-1` … `#slide-17`).
 
-### Quality & Build Scripts
+### Verification & Build Scripts
 ```bash
-npm run lint       # ESLint (Next.js Core Web Vitals + TypeScript rules)
+npm run lint       # ESLint (Next.js Core Web Vitals + TypeScript flat config)
 npm run typecheck  # TypeScript strict check (tsc --noEmit)
-npm run build      # Production build verification
+npm run build      # Production SSR & static build verification
 npm run start      # Run production server locally
 ```
 
@@ -35,9 +58,9 @@ npm run start      # Run production server locally
 | `ArrowRight` / `PageDown` / `Space` | Next slide |
 | `ArrowLeft` / `PageUp` | Previous slide |
 | `Home` / `End` | Jump to Slide 1 or Slide 17 |
-| `G` | Open / close 17-slide overview modal |
+| `G` | Open / close native `<dialog>` 17-slide overview modal |
 | `F` | Toggle fullscreen mode |
-| `L` | Toggle Low-GPU / Reduced-Motion mode (bright pastel fallback) |
+| `L` | Toggle Low-GPU / Reduced-Motion mode (bright pastel dot-grid fallback) |
 | Swipe Left / Right (touch) | Next / previous slide |
 | URL Hash (`#slide-1` … `#slide-17`) | Direct-link and sync current slide |
 
@@ -45,39 +68,23 @@ npm run start      # Run production server locally
 
 ## Brand & Real-Photo Policy (`public/images/`)
 
-- Official Creative Juniors brand assets are served locally:
-  - `public/images/brand/creative-juniors-logo.png` — Official Creative Juniors logo displayed in the header chrome, Slide 1 (Cover), and Slide 2 (About Creative Juniors).
-  - `src/app/icon.png` — Official Creative Juniors favicon served automatically by Next.js App Router.
-- **Strict Real-Photo Policy:** Only place **real photographic images** (workbench hardware shots, real robots, real lab sessions, real competition photos, or official brand marks) under `public/images/`. Do **not** use AI-generated 3D-cartoon renders.
-- To fill the remaining mentor slots (`public/images/mentor/`), add the real `.jpg`/`.png` files matching `src/data/mediaManifest.ts` and flip `status` from `"placeholder"` to `"ready"`.
+- **Strict Real-Photo Policy**: All images under `public/images/` and registered in [`src/data/mediaManifest.ts`](./src/data/mediaManifest.ts) (42 active real assets) are verified real photographs or DSLR-photorealistic Nano Banana hardware shots — **zero AI 3D cartoons**.
+- **Official Brand Assets**:
+  - `public/images/brand/creative-juniors-logo.png` — Official Creative Juniors logo in the floating header pill.
+  - `src/app/icon.png` — Official favicon served automatically by Next.js App Router.
+- **Slide 3 Editorial Credential Card**: By owner preference, Slide 3 (*Meet Your Mentor: Azmain Sheikh*) intentionally displays an editorial credential and WRO Asia-Pacific Bronze Medalist trophy card with no personal portrait photo.
+- **Cache Tip**: When overwriting an existing photo filename under `public/images/`, delete `.next/cache/images` before restarting `npm run dev` so Next.js Image Optimizer regenerates the asset.
 
 ---
 
-## Architecture Highlights
+## 1-Click Vercel Deployment & GitHub CI/CD
 
-- **Official Creative Juniors Visual System**: Light `#fbfbff` canvas, crisp white `#ffffff` workbench cards with `#e8e7f1` borders, warm navy `#252448` typography (**Baloo Da 2** headings + **Nunito** body via `next/font/google`), and playful brand accents (`#6654ec`, `#ff667e`, `#ffcb55`, `#a1eecf`, `#a9e2ff`).
-- **Daylight 3D Studio Stage (`ssr: false`)**: `src/components/stage/BackgroundStage.tsx` dynamically loads `RoboticsStage3D.tsx` on the client with warm daylight lighting and outer-perimeter matte toy-maker gears/rings that keep the center reading area bright and unobstructed on classroom projectors. Pressing `L` (or enabling `prefers-reduced-motion: reduce`) unmounts WebGL and switches cleanly to a matching bright pastel dot-grid fallback.
-- **Data-Driven 17-Slide Engine**: All 17 slides live in `src/data/slides.ts`, backed by interactive components (`SenseThinkActDemo`, `RobotQuizSlide` with cross-round scoring, `CurriculumRoadmap`, `RoadmapBenefitsSlide`, and `BuildABotFinale`).
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fazmainofficial%2FCj-slide)
 
----
-
-## Deploy to Vercel with GitHub CI/CD
-
-### Step 1: Push the Repository to GitHub
-Create a GitHub repository and push your `main` branch:
-```bash
-git add .
-git commit -m "feat: Creative Juniors official brand theme & CI/CD pipeline"
-git remote add origin <your-github-repo-url>
-git push -u origin main
-```
-Every push and pull request targeting `main` automatically triggers `.github/workflows/ci.yml` on **Node.js 22 LTS** (with `npm` and `.next/cache` caching) to verify `npm ci`, `npm run lint`, `npm run typecheck`, and `npm run build`.
-
-### Step 2: Import the Repository in Vercel
+### Or Import Manually in Vercel
 1. Sign in to [vercel.com](https://vercel.com) and click **Add New → Project**.
-2. Select your GitHub repository — Vercel automatically detects **Next.js** (`vercel.json` is preconfigured with security headers and immutable `/images/*` caching).
-3. Confirm Node.js version is set to **22.x** in Project Settings (matching `package.json` `engines` and GitHub Actions CI) and click **Deploy**.
+2. Import `azmainofficial/Cj-slide` — Vercel automatically detects **Next.js** and applies [`vercel.json`](./vercel.json) (security headers + 1-year immutable caching for `/images/*`).
+3. Confirm **Node.js 22.x** in Project Settings (matching `package.json` `engines` and `.github/workflows/ci.yml`) and click **Deploy**.
 
-### Step 3: Enjoy Automatic Production & Preview Deploys
-- **Production (`main`)**: Every merge/push to `main` builds and publishes automatically to your live Vercel production URL.
-- **Pull Requests**: Every PR receives an isolated Vercel Preview URL alongside the GitHub Actions CI status check (`Lint, Typecheck & Build`).
+### Automated CI Verification
+Every push and pull request targeting `main` runs [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) on **Node.js 22 LTS** using a universal **SHA-1 / SHA-256 compatible** checkout step to verify `npm ci`, `npm run lint`, `npm run typecheck`, and `npm run build`.
