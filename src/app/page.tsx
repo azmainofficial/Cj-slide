@@ -1,5 +1,5 @@
-import { DeckShell } from "@/components/deck/DeckShell";
+import { CourseResourceHub } from "@/components/hub/CourseResourceHub";
 
 export default function HomePage() {
-  return <DeckShell />;
+  return <CourseResourceHub />;
 }

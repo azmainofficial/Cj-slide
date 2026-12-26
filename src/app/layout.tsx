@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_Da_2, JetBrains_Mono, Nunito } from "next/font/google";
+import { BatchAccessGate } from "@/components/auth/BatchAccessGate";
 import "./globals.css";
 
 const balooDa2 = Baloo_Da_2({
@@ -46,7 +47,7 @@ export default function RootLayout({
       className={`${balooDa2.variable} ${nunito.variable} ${jetBrainsMono.variable}`}
     >
       <body className="antialiased selection:bg-[#6654ec]/20 selection:text-[#252448]">
-        {children}
+        <BatchAccessGate>{children}</BatchAccessGate>
       </body>
     </html>
   );

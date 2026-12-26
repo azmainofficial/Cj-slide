@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -11,6 +12,7 @@ import {
 } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
+  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Cpu,
@@ -308,30 +310,41 @@ export function DeckShell() {
           lowGpuMode={lowGpuMode}
         />
 
-        {/* FLOATING TOP CHROME: Compact Logo Pill (Left) + Chapter Pill (Right) */}
+        {/* FLOATING TOP CHROME: Compact Logo Pill + Resource Hub Link (Left) + Chapter Pill (Right) */}
         <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-3 pt-2.5 sm:px-5 sm:pt-3">
-          <button
-            type="button"
-            onClick={() => goToSlide(0)}
-            aria-label="Go to Slide 1: Creative Juniors Cover"
-            className="cj-glass-pill cj-pressable pointer-events-auto inline-flex h-10 items-center gap-2.5 rounded-full px-3.5 cursor-pointer"
-          >
-            <Image
-              src="/images/brand/creative-juniors-logo.png"
-              alt="Creative Juniors"
-              width={147}
-              height={62}
-              priority
-              className="h-6 w-auto object-contain"
-            />
-            <span
-              className="hidden h-4 w-[1px] bg-[#252448]/12 sm:inline-block"
-              aria-hidden="true"
-            />
-            <span className="hidden font-display text-xs font-extrabold tracking-tight text-[#252448] sm:inline">
-              Robotics For Juniors
-            </span>
-          </button>
+          <div className="pointer-events-auto flex items-center gap-2">
+            <Link
+              href="/"
+              aria-label="Back to Course Resource Pack Home"
+              className="cj-glass-pill cj-pressable inline-flex h-10 items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-extrabold text-[#5242d3] transition-colors hover:bg-[#f1efff]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Course Hub</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => goToSlide(0)}
+              aria-label="Go to Slide 1: Creative Juniors Cover"
+              className="cj-glass-pill cj-pressable inline-flex h-10 items-center gap-2.5 rounded-full px-3.5 cursor-pointer"
+            >
+              <Image
+                src="/images/brand/creative-juniors-logo.png"
+                alt="Creative Juniors"
+                width={147}
+                height={62}
+                priority
+                className="h-6 w-auto object-contain"
+              />
+              <span
+                className="hidden h-4 w-[1px] bg-[#252448]/12 md:inline-block"
+                aria-hidden="true"
+              />
+              <span className="hidden font-display text-xs font-extrabold tracking-tight text-[#252448] md:inline">
+                Robotics For Juniors
+              </span>
+            </button>
+          </div>
 
           <div className="cj-glass-pill pointer-events-auto inline-flex h-10 max-w-[62vw] items-center gap-2.5 rounded-full px-3.5">
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#5242d3] tabular-nums">
