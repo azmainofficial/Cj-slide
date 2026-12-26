@@ -15,7 +15,7 @@ export type SlideKind =
 
 /**
  * Configurable course metadata from the official Creative Juniors
- * "Robotics for Juniors" curriculum document (owner-confirmed 9–12 Years).
+ * "Robotics for Juniors" curriculum document (Ages 9–14 Years).
  */
 export const COURSE_META = {
   courseName: "Robotics For Juniors",
@@ -23,7 +23,7 @@ export const COURSE_META = {
   totalClasses: 16,
   totalWeeks: 8,
   classesPerWeek: 2,
-  ageGroup: "9–12 Years",
+  ageGroup: "9–14 Years",
   codingTracks: "Scratch & Arduino IDE",
 } as const;
 
@@ -143,6 +143,15 @@ export interface FundamentalPillar {
   examples: string[];
 }
 
+export interface CommunityPartner {
+  id: string;
+  shortName: string;
+  fullName: string;
+  role: string;
+  logoPath: string;
+  accentHex: string;
+}
+
 export interface SlideDefinition {
   id: number;
   slug: string;
@@ -157,6 +166,7 @@ export interface SlideDefinition {
   vision?: string;
   mission?: string;
   communityTags?: string[];
+  communityPartners?: CommunityPartner[];
   mediaIds?: string[];
   mentor?: {
     name: string;
@@ -225,22 +235,57 @@ export const SLIDES: SlideDefinition[] = [
     id: 2,
     slug: "slide-2",
     kind: "about",
-    eyebrow: "Backed by Creative IT Institute · Bangladesh",
+    eyebrow: "About Creative Juniors · Backed by Creative IT Institute",
     title: "Small Steps. Big Confidence.",
     subtitle:
-      "Where curious kids go from their very first blinking LED to building real robots and cheering at national robotics arenas.",
+      "From a kid's very first blinking LED to competing on national and international robotics stages.",
     camera: { position: [2.8, 1.8, 8.6], lookAt: [0, 0.2, 0], accentHex: "#ff667e" },
     mediaIds: ["brand-cj-about"],
     vision:
       "Turn screen-time consumers into fearless young inventors who love asking 'How does this work?' — and then building it themselves.",
     mission:
-      "An initiative of Creative IT Institute, Creative Juniors teaches kids through joyful, hands-on camps and projects — connecting classrooms directly to Robo Camp, Robotics Ovijan, WROBd, and RoboKickers.",
-    communityTags: [
-      "Creative IT Institute",
-      "Robo Camp",
-      "Robotics Ovijan",
-      "WROBd Sponsor",
-      "RoboKickers",
+      "Through joyful, hands-on Arduino labs and mentor-led robotics camps, Creative Juniors equips ages 9–14 with real engineering confidence for Bangladesh's robotics community.",
+    communityPartners: [
+      {
+        id: "wrobd",
+        shortName: "WROBd",
+        fullName: "World Robot Olympiad Bangladesh",
+        role: "National WRO qualifiers & global finals",
+        logoPath: "/images/community/wrobd-logo.png",
+        accentHex: "#6654ec",
+      },
+      {
+        id: "bdosn",
+        shortName: "BdOSN",
+        fullName: "Bangladesh Open Source Network",
+        role: "National STEM & robotics organizer",
+        logoPath: "/images/community/bdosn-logo.png",
+        accentHex: "#147a57",
+      },
+      {
+        id: "iro",
+        shortName: "IRO",
+        fullName: "International Robot Olympiad",
+        role: "Global youth robotics championship",
+        logoPath: "/images/community/iro-logo.png",
+        accentHex: "#196da8",
+      },
+      {
+        id: "bdro",
+        shortName: "BDRO",
+        fullName: "Bangladesh Robot Olympiad",
+        role: "National selection for IRO Bangladesh",
+        logoPath: "/images/community/bdro-logo.png",
+        accentHex: "#e88a1a",
+      },
+      {
+        id: "space-innovation-camp",
+        shortName: "Space Innovation Camp",
+        fullName: "Space Innovation Camp Bangladesh",
+        role: "Space science, robotics & STEM camps",
+        logoPath: "/images/community/space-innovation-camp-logo.png",
+        accentHex: "#ff667e",
+      },
     ],
   },
   {

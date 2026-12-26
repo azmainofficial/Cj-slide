@@ -713,7 +713,7 @@ export const MEDIA_MANIFEST: Record<string, MediaSlot> = {
   "proj-auto-streetlight": {
     id: "proj-auto-streetlight",
     category: "projects",
-    path: "/images/projects/automatic-street-light.jpg",
+    path: "/images/projects/automatic-street-light.webp",
     status: "ready",
     label: "Automatic Street Light",
     alt: "LED street light automatically glowing at dusk to illuminate a street and pedestrian crossing",
