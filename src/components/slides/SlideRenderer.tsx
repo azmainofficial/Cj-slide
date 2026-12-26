@@ -589,20 +589,22 @@ export function SlideRenderer({
             accentHex={slide.camera.accentHex}
             lowGpuMode={lowGpuMode}
             kitItems={slide.kitItems}
+            showGoldenRules={slide.showGoldenRules}
           />
         </>
       )}
 
-      {/* SLIDE 12: POWER, MEASUREMENTS & SAFETY (EXHIBIT 5) */}
-      {slide.kind === "safety" && slide.safetyBlocks && (
+      {/* SLIDE 12: POWER, MEASUREMENTS & LAB SAFETY (EXHIBIT 5) */}
+      {slide.kind === "safety" && slide.kitItems && slide.kitMediaId && (
         <>
           <SlideEditorialHeader slide={slide} compact />
           <KitExhibitSlide
-            exhibitNumber={5}
-            mediaId="comp-power-multimeter"
+            exhibitNumber={slide.kitNumber ?? 5}
+            mediaId={slide.kitMediaId}
             accentHex={slide.camera.accentHex}
             lowGpuMode={lowGpuMode}
-            safetyBlocks={slide.safetyBlocks}
+            kitItems={slide.kitItems}
+            showGoldenRules={slide.showGoldenRules ?? true}
           />
         </>
       )}

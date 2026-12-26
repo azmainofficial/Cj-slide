@@ -79,6 +79,7 @@ export interface KitSpecItem {
   quickFact: string;
   examples: string[];
   badge: string;
+  mediaId?: string;
   hotspots?: KitPhotoHotspot[];
   scratchPill?: KitScratchPill;
 }
@@ -177,9 +178,10 @@ export interface SlideDefinition {
   quizRound?: 1 | 2;
   quizCards?: QuizCardItem[];
   pillars?: FundamentalPillar[];
-  kitNumber?: 1 | 2 | 3 | 4;
+  kitNumber?: 1 | 2 | 3 | 4 | 5;
   kitItems?: KitSpecItem[];
   kitMediaId?: string;
+  showGoldenRules?: boolean;
   safetyBlocks?: SafetyBlockItem[];
   projects?: ProjectItem[];
   curriculumWeeks?: CurriculumWeekItem[];
@@ -469,10 +471,10 @@ export const SLIDES: SlideDefinition[] = [
     id: 8,
     slug: "slide-8",
     kind: "kit",
-    eyebrow: "Hardware Kit · Part 1 of 4",
+    eyebrow: "Hardware Kit · Part 1 of 5",
     title: "Meet the Brain & Wireless Kit",
     subtitle:
-      "Discover the tiny computer chip that runs your robot's decisions — plus Bluetooth so your phone can drive it!",
+      "Tap each card to inspect the tiny computer chip, Scratch/Arduino coding bench, and wireless Bluetooth controls!",
     camera: { position: [2.2, 2.0, 7.4], lookAt: [0, 0, 0], accentHex: "#6654ec" },
     kitNumber: 1,
     kitMediaId: "comp-microcontroller",
@@ -480,6 +482,7 @@ export const SLIDES: SlideDefinition[] = [
       {
         title: "Arduino Uno Board",
         role: "The Tiny Brain",
+        mediaId: "comp-microcontroller",
         superpower: "Makes 16 million tiny decisions every single second!",
         projectTag: "All 4 Projects · Weeks 5–8",
         quickFact:
@@ -489,19 +492,11 @@ export const SLIDES: SlideDefinition[] = [
           "Listens to ultrasonic, smoke, and light sensors",
           "Sends live clues right to your computer screen when testing",
         ],
-        hotspots: [
-          {
-            id: "arduino-uno-brain",
-            label: "Arduino Uno Brain",
-            x: 42,
-            y: 56,
-            placement: "below",
-          },
-        ],
       },
       {
         title: "Scratch & Arduino IDE",
         role: "Kid-Friendly Robot Language",
+        mediaId: "comp-scratch-ide",
         superpower: "Snap colorful blocks like LEGO — or type real maker code!",
         projectTag: "Smart Bin · Smoke Alarm · Rover",
         quickFact:
@@ -511,15 +506,6 @@ export const SLIDES: SlideDefinition[] = [
           "Visual Scratch blocks make IF-Then robot rules click in minutes",
           "Ready to level up? Switch straight into Arduino IDE",
         ],
-        hotspots: [
-          {
-            id: "usb-upload-cable",
-            label: "USB Upload Cable",
-            x: 27,
-            y: 31,
-            placement: "right",
-          },
-        ],
         scratchPill: {
           when: "Button Pressed",
           doAction: "Blink LED!",
@@ -528,6 +514,7 @@ export const SLIDES: SlideDefinition[] = [
       {
         title: "Logic Gates & Bluetooth Chip",
         role: "Secret Switches & Phone Remote",
+        mediaId: "comp-logic-bluetooth",
         superpower: "Build real YES/NO thinking circuits and drive by phone!",
         projectTag: "Week 4 Lab · Week 7 Wireless",
         quickFact:
@@ -537,22 +524,6 @@ export const SLIDES: SlideDefinition[] = [
           "Build real AND, OR, and NOT decision circuits with LEDs",
           "Pair Bluetooth so your smartphone drives your robot wirelessly",
         ],
-        hotspots: [
-          {
-            id: "hc05-bluetooth",
-            label: "HC-05 Bluetooth",
-            x: 61,
-            y: 39,
-            placement: "below-left",
-          },
-          {
-            id: "led-logic-circuit",
-            label: "LED Logic Circuit",
-            x: 78,
-            y: 36,
-            placement: "above-right",
-          },
-        ],
       },
     ],
   },
@@ -560,21 +531,23 @@ export const SLIDES: SlideDefinition[] = [
     id: 9,
     slug: "slide-9",
     kind: "kit",
-    eyebrow: "Hardware Kit · Part 2 of 4",
-    title: "Meet the Robot Senses Kit",
+    eyebrow: "Hardware Kit · Part 2 of 5",
+    title: "Robot Senses & Displays",
     subtitle:
-      "Give your robot bat-like hearing, a smoke-sniffing nose, and light-sensing eyes!",
+      "Give your robot bat-like hearing, night vision, a smoke-sniffing nose, and a glowing face!",
     camera: { position: [-2.4, 2.2, 7.4], lookAt: [0, 0, 0], accentHex: "#22b884" },
     kitNumber: 2,
-    kitMediaId: "comp-sensors-display",
+    kitMediaId: "comp-sensor-ultrasonic",
     kitItems: [
       {
-        title: "Ultrasonic Distance Sensor",
+        title: "Ultrasonic Distance Sensor (HC-SR04)",
         role: "Bat Echolocation Eyes",
-        superpower: "Measures distance by bouncing invisible sound waves!",
-        projectTag: "Smart Bin (W6) · Obstacle Rover (W8)",
+        mediaId: "comp-sensor-ultrasonic",
+        superpower:
+          "Bat Echolocation — measures exact distance using invisible sound echoes!",
+        projectTag: "Smart Bin Lid (Week 6) & Obstacle Rover (Week 8)",
         quickFact:
-          "Just like a bat in the dark, one round 'eye' sends a tiny sound chirp and the other listens for the echo!",
+          "Just like a bat in the dark, one round metal eye sends a tiny ultrasonic chirp and the other listens for the echo!",
         badge: "HC-SR04",
         examples: [
           "Spots your hand over the Smart Bin without touching it",
@@ -582,29 +555,48 @@ export const SLIDES: SlideDefinition[] = [
         ],
       },
       {
-        title: "Smoke & Light (LDR) Sensors",
-        role: "Robot Nose & Night-Vision Eyes",
-        superpower: "Sniffs danger in the air and notices when sunset arrives!",
-        projectTag: "Street Light (W3) · Smoke Alarm (W7)",
+        title: "IR & Light Sensors (IR Module + LDR)",
+        role: "Night Vision & Line Eyes",
+        mediaId: "comp-sensor-ir-ldr",
+        superpower:
+          "Night Vision & Line Eyes — spots darkness, black tracks, and nearby objects!",
+        projectTag: "Automatic Street Light & Line-Following Bots",
         quickFact:
           "Cover the LDR light sensor with your thumb and watch your Automatic Street Light glow instantly!",
-        badge: "Air & Light",
+        badge: "IR + LDR",
         examples: [
-          "Smoke sensor spots smoky air and rings an alarm buzzer",
-          "Light sensor turns street lights ON at dusk automatically",
+          "LDR senses sunset so street lamps turn ON automatically",
+          "IR modules track arena lines and detect close obstacles",
         ],
       },
       {
-        title: "Transistors, LEDs & Buzzers",
-        role: "Mini Switches, Lights & Voices",
-        superpower: "Tiny helpers that blink warnings, beep alarms & guard circuits!",
-        projectTag: "Weeks 3–4 · Smoke Alarm (W7)",
+        title: "Smoke/Gas & Temp Sensors (MQ-2 + DHT11)",
+        role: "Robot Nose & Skin",
+        mediaId: "comp-sensor-gas-temp",
+        superpower:
+          "Robot Nose & Skin — sniffs smoke/gas leaks and feels room temperature!",
+        projectTag: "Smoke Alarm (Week 7) & Smart Weather Stations",
         quickFact:
-          "A transistor is a super-fast electric switch with zero moving parts — billions live inside a phone!",
-        badge: "Lights & Sound",
+          "MQ-2 detects smoke particles in the air while DHT11 reports live room temperature and humidity digitally!",
+        badge: "MQ-2 + DHT11",
         examples: [
-          "Transistors flip bigger lights ON using tiny sensor whispers",
-          "Diodes work like one-way streets so power flows the safe way",
+          "Sniffs smoky air and fires a loud safety buzzer immediately",
+          "Reads live classroom temperature for smart weather builds",
+        ],
+      },
+      {
+        title: "OLED & 16x2 LCD Displays",
+        role: "The Robot's Face",
+        mediaId: "comp-display-oled-lcd",
+        superpower:
+          "The Robot's Face — displays live sensor numbers, alerts, and expressive eyes!",
+        projectTag: "Live Distance Readout & Robot Face Dashboards",
+        quickFact:
+          "Only a few jumper wires let your Arduino show live distance in centimeters, alert messages, or blinking eyes!",
+        badge: "OLED & LCD",
+        examples: [
+          "Displays exact live sensor readings right on the robot body",
+          "Shows status alerts, weather numbers, and expressive faces",
         ],
       },
     ],
@@ -613,51 +605,82 @@ export const SLIDES: SlideDefinition[] = [
     id: 10,
     slug: "slide-10",
     kind: "kit",
-    eyebrow: "Hardware Kit · Part 3 of 4",
-    title: "Meet the Robot Muscles Kit",
+    eyebrow: "Hardware Kit · Part 3 of 5",
+    title: "Robot Muscles: Every Type of Motor & Driver!",
     subtitle:
-      "Turn tiny signals from the robot brain into spinning wheels and smooth swinging arms!",
+      "Explore all 4 robotics motor families plus the power driver that turns brain signals into real motion!",
     camera: { position: [2.8, -0.4, 7.5], lookAt: [0, 0, 0], accentHex: "#ff667e" },
     kitNumber: 3,
-    kitMediaId: "comp-motors-drivers",
+    kitMediaId: "comp-motor-dc",
     kitItems: [
       {
-        title: "Motor Driver Module",
-        role: "The Power Amplifier",
-        superpower: "Turns tiny brain whispers into strong wheel muscle!",
-        projectTag: "Obstacle Rover · Week 5 & 8",
+        title: "Brushed DC & TT Gear Motors",
+        role: "Fast Spinning Wheel Muscles",
+        mediaId: "comp-motor-dc",
+        superpower:
+          "Fast spinning wheel muscles — simple 2-wire power, swap wires to reverse!",
+        projectTag: "Obstacle Rover Wheels, RoboKickers Soccer-Bots & Fans",
         quickFact:
-          "Arduino is smart like a coach, not strong like a weightlifter — the Motor Driver supplies the muscle safely!",
-        badge: "Wheel Booster",
+          "Hidden gears inside the yellow TT motor box boost strength so your rover climbs ramps without stalling!",
+        badge: "DC / TT Gear",
         examples: [
-          "Spins wheels forward, backward, left, right, or full brake",
-          "Protects your Arduino brain from heavy motor power",
+          "Spins left & right rover wheels forward, backward, or in tank turns",
         ],
       },
       {
-        title: "Micro Servo Motor",
-        role: "The Precision Robot Arm",
-        superpower: "Rotates to the EXACT angle you pick — from 0° to 180°!",
-        projectTag: "Smart Bin · Week 6",
+        title: "Servo Motors (SG90 & MG995)",
+        role: "Precision Angle Arm",
+        mediaId: "comp-motor-servo",
+        superpower:
+          "Precision angle arm (0° to 180°) — turns to an exact angle and holds steady!",
+        projectTag: "Smart Bin Lid (Week 6), Robot Grippers & Steering",
         quickFact:
-          "Unlike normal spinning wheels, a servo knows its exact angle — tell it '90 degrees!' and it stops right on target.",
+          "A tiny built-in position sensor tells the servo its exact angle — command '90°' and it locks right on target!",
         badge: "0°–180° Aim",
         examples: [
-          "Swings the Smart Bin lid open smoothly when you wave",
-          "Perfect for waving robot hands, gates, and radar heads",
+          "Swings the Smart Bin lid open smoothly and powers robot grippers",
         ],
       },
       {
-        title: "Geared DC Motors & Wheels",
-        role: "The Rover Legs",
-        superpower: "Hidden mini gears inside make wheels strong enough to roll fast!",
-        projectTag: "Obstacle Rover · Week 8",
+        title: "Stepper Motors (NEMA 17 & 28BYJ-48)",
+        role: "Micro-Step Precision Drive",
+        mediaId: "comp-motor-stepper",
+        superpower:
+          "Micro-step precision — moves one tiny exact click at a time without drifting!",
+        projectTag: "3D Printers, CNC Plotters & Precision Robot Arms",
         quickFact:
-          "Spin left wheel forward and right wheel backward at the same time — your rover spins in place like a tank!",
-        badge: "Rover Drive",
+          "A NEMA 17 divides one spin into 200 tiny exact steps — that's how 3D printers draw hair-thin layers!",
+        badge: "Exact Steps",
         examples: [
-          "Yellow high-grip tires built for smooth classroom race floors",
-          "Teams up with Ultrasonic eyes to dodge any box in its path",
+          "Moves 3D printer heads and precision arms with millimeter accuracy",
+        ],
+      },
+      {
+        title: "Brushless DC (BLDC) Motors",
+        role: "Ultra-Fast Powerhouse",
+        mediaId: "comp-motor-bldc",
+        superpower:
+          "Ultra-fast, zero-friction powerhouse — silent, cool, and crazy strong!",
+        projectTag: "Flying Drones, High-Speed RC Racers & Electric Scooters",
+        quickFact:
+          "Zero rubbing brushes inside let BLDC drone motors spin over 20,000 RPM while staying cool and efficient!",
+        badge: "High-RPM",
+        examples: [
+          "Lifts quadcopters and high-speed RC racers with an ESC controller",
+        ],
+      },
+      {
+        title: "Motor Drivers (L298N & ESC)",
+        role: "The Muscle Amplifier",
+        mediaId: "comp-motors-drivers",
+        superpower:
+          "The Muscle Amplifier — lets a tiny 5V Arduino safely drive strong battery motors forward & backward!",
+        projectTag: "Week 5 Motor Control Lab & Week 8 Obstacle Rover",
+        quickFact:
+          "Arduino is smart like a coach, not strong like a weightlifter — the L298N supplies heavy battery power safely!",
+        badge: "L298N & ESC",
+        examples: [
+          "Protects Arduino while controlling speed, direction, and braking",
         ],
       },
     ],
@@ -666,7 +689,7 @@ export const SLIDES: SlideDefinition[] = [
     id: 11,
     slug: "slide-11",
     kind: "kit",
-    eyebrow: "Hardware Kit · Part 4 of 4",
+    eyebrow: "Hardware Kit · Part 4 of 5",
     title: "Meet the Maker Bench & 3D Printer",
     subtitle:
       "Build circuits with zero soldering and watch a real 3D printer craft custom robot parts!",
@@ -719,51 +742,69 @@ export const SLIDES: SlideDefinition[] = [
     id: 12,
     slug: "slide-12",
     kind: "safety",
-    eyebrow: "Week 2 Superpower · Lab Safety",
-    title: "Power, Detective Tools & Lab Rules",
+    eyebrow: "Hardware Kit · Part 5 of 5 · Lab Safety",
+    title: "Power, Measurements & Lab Safety",
     subtitle:
-      "Real robotics engineers test before they switch ON — master the Electricity Detective and our 3 Golden Rules!",
+      "Real engineers measure twice and test before switching ON — master every lab tool and our 3 Golden Rules!",
     camera: { position: [0, 2.4, 8.2], lookAt: [0, 0, 0], accentHex: "#ff667e" },
-    mediaIds: ["comp-power-multimeter"],
-    safetyBlocks: [
+    kitNumber: 5,
+    kitMediaId: "comp-tool-multimeter",
+    showGoldenRules: true,
+    kitItems: [
       {
-        title: "Digital Multimeter",
-        icon: "meter",
-        superpower: "The Electricity Detective — checks if power is flowing safely!",
-        projectTag: "Week 2 Skill · All Builds",
-        points: [
-          "Checks battery strength, broken wires (beep test!), and resistors.",
-          "Catches loose breadboard wires in seconds before you blame your code!",
+        title: "Digital Multimeter — The Electricity Detective",
+        role: "Voltage, Resistance & Beep Tester",
+        mediaId: "comp-tool-multimeter",
+        superpower:
+          "Tests Voltage, Current, Resistance & Beep-Continuity so you catch loose wires in 3 seconds!",
+        projectTag: "Week 2 Class 3 Lab — Continuity & Circuit Testing",
+        quickFact:
+          "Flip the dial to Continuity (Beep) mode — touch both ends of a wire and if it beeps, your connection is solid!",
+        badge: "Beep Test",
+        examples: [
+          "Checks battery strength & finds loose breadboard wires before you blame your code",
         ],
       },
       {
-        title: "Batteries & Polarity",
-        icon: "battery",
-        superpower: "Red is Plus (+), Black is Minus (−) — match them every time!",
-        projectTag: "Obstacle Rover · Smart Bin",
-        points: [
-          "Always unplug the battery before moving or changing any wire.",
-          "Never let bare Red (+) and Black (−) tips touch each other!",
+        title: "Batteries & Polarity (Li-ion / LiPo / AA Packs)",
+        role: "The Robot's Fuel Tank",
+        mediaId: "comp-power-batteries",
+        superpower:
+          "The Robot's Fuel Tank — Red is Plus (+), Black is Minus (−), match polarity every time!",
+        projectTag: "Safe 5V–9V Power for Arduino, Smart Bin & Obstacle Rover",
+        quickFact:
+          "Always unplug the battery pack before moving or changing any wire — zero accidental sparks!",
+        badge: "Red + / Black −",
+        examples: [
+          "Delivers safe, steady 5V–9V power to both Arduino brains and motor drivers",
         ],
       },
       {
         title: "Smart Battery Chargers",
-        icon: "charger",
-        superpower: "Refuels your robot safely between exciting arena runs.",
-        projectTag: "Lab Bench Standard",
-        points: [
-          "Charge packs only on mentor-checked smart chargers.",
-          "Tell your mentor right away if a battery ever feels warm.",
+        role: "Auto-Stop Safe Refueling",
+        mediaId: "comp-power-charger",
+        superpower:
+          "Refuels rechargeable battery packs safely and stops automatically when full!",
+        projectTag: "Mentor-Checked Charging Between Robot Arena Runs",
+        quickFact:
+          "Smart balance chargers monitor every cell's voltage and cut power automatically so packs stay cool and healthy!",
+        badge: "Auto-Cutoff",
+        examples: [
+          "Charge only on mentor-checked stations — alert your mentor if a pack ever feels warm",
         ],
       },
       {
-        title: "Mentor Power-On Check",
-        icon: "shield",
-        superpower: "Two pairs of eyes keep every circuit cool and spark-free!",
-        projectTag: "Every Class · Day 1 to 16",
-        points: [
-          "Raise your hand for a quick 5-second wire check before flipping ON.",
-          "Keep fingers clear of hot 3D printer nozzles and spinning gears.",
+        title: "Measurements & 3 Golden Safety Rules",
+        role: "Millimeter Precision & Zero Sparks",
+        mediaId: "comp-tool-caliper",
+        superpower:
+          "Measure parts to the millimeter with calipers, unplug before rewiring, and never short Red (+) to Black (−)!",
+        projectTag: "Every Single Lab Class — Zero Sparks, Precision Fits",
+        quickFact:
+          "A Digital Vernier Caliper measures screw holes & 3D-printed brackets down to 0.01 mm so robot parts snap right in!",
+        badge: "0.01 mm Fit",
+        examples: [
+          "Raise your hand for a quick 5-second mentor wire check before switching power ON",
         ],
       },
     ],
