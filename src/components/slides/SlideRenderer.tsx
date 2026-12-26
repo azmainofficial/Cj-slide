@@ -110,7 +110,7 @@ export function SlideRenderer({
               alt="Creative Juniors students and mentors gathered around a lab table assembling yellow-wheeled Arduino robot cars with laptops and jumper wires"
               fill
               priority
-              sizes="100vw"
+              sizes="(max-width: 768px) 95vw, (max-width: 1440px) 92vw, 1380px"
               className="object-cover object-[72%_center]"
             />
           </motion.div>
@@ -132,7 +132,7 @@ export function SlideRenderer({
               alt="Creative Juniors students and mentors gathered around a lab table assembling yellow-wheeled Arduino robot cars with laptops and jumper wires"
               fill
               priority
-              sizes="100vw"
+              sizes="(max-width: 768px) 95vw, 720px"
               className="object-cover object-center"
             />
             <div

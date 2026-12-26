@@ -253,7 +253,7 @@ export function FundamentalsAnatomy({ pillars }: FundamentalsAnatomyProps) {
                 alt={roverSlot.alt}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
+                sizes="(max-width: 1024px) 92vw, 58vw"
                 className={`object-cover select-none transition-[filter,transform] duration-300 ease-out ${
                   simulateMissing
                     ? activeStyle.photoMissingFilter

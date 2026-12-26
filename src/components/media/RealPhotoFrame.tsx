@@ -53,7 +53,7 @@ export function RealPhotoFrame({
             alt={slot.alt}
             fill
             priority={priority}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 768px) 92vw, 50vw"
             className={fit === "contain" ? "object-contain p-4" : "object-cover"}
           />
         </div>

@@ -432,7 +432,7 @@ export function KitExhibitSlide({
                     alt=""
                     fill
                     loading="eager"
-                    sizes="(max-width: 1024px) 100vw, 54vw"
+                    sizes="(max-width: 1024px) 92vw, 54vw"
                     className="object-cover"
                   />
                 ))}
@@ -467,7 +467,7 @@ export function KitExhibitSlide({
                     alt={activeMediaSlot.alt}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 54vw"
+                    sizes="(max-width: 1024px) 92vw, 54vw"
                     className="object-cover select-none"
                   />
                 </motion.div>

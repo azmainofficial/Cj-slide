@@ -290,7 +290,7 @@ export function CurriculumRoadmap({ weeks }: CurriculumRoadmapProps) {
                     src={projectSlot.path}
                     alt={projectSlot.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 35vw"
+                    sizes="(max-width: 1024px) 92vw, 35vw"
                     className="object-cover"
                   />
                   <div
@@ -339,7 +339,7 @@ export function CurriculumRoadmap({ weeks }: CurriculumRoadmapProps) {
                         src={nextMilestoneSlot.path}
                         alt={nextMilestoneSlot.alt}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 35vw"
+                        sizes="(max-width: 1024px) 92vw, 35vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <div

@@ -690,50 +690,67 @@ export const SLIDES: SlideDefinition[] = [
     slug: "slide-11",
     kind: "kit",
     eyebrow: "Hardware Kit · Part 4 of 5",
-    title: "Meet the Maker Bench & 3D Printer",
+    title: "Maker Tools & 3D Printing",
     subtitle:
-      "Build circuits with zero soldering and watch a real 3D printer craft custom robot parts!",
+      "Snap circuits with zero soldering, master real builder tools, and watch a 3D printer craft custom robot parts!",
     camera: { position: [-2.8, -0.3, 7.5], lookAt: [0, 0, 0], accentHex: "#ffcb55" },
     kitNumber: 4,
     kitMediaId: "comp-maker-3dprint",
     kitItems: [
       {
-        title: "Solderless Breadboard",
-        role: "LEGO for Circuits",
-        superpower: "Plug wires and parts right in with ZERO hot soldering!",
-        projectTag: "Every Single Week · W1–W8",
-        quickFact:
-          "Hidden metal clips underneath each row hold your wires tight — make a mistake? Just unplug and try again in 2 seconds!",
-        badge: "Zero Solder",
-        examples: [
-          "Build open, closed, series, and parallel circuits on Day 1",
-          "Color-coded jumper wires keep every circuit neat & easy to trace",
-        ],
-      },
-      {
-        title: "Voltage Divider & Regulator",
-        role: "The Electricity Speed-Limit",
-        superpower: "Gives every sensor the exact gentle power it loves!",
-        projectTag: "Street Light · Week 3 Lab",
-        quickFact:
-          "Too much voltage can zap a tiny sensor — a Voltage Regulator acts like a water tap keeping flow steady and safe.",
-        badge: "Safe Power",
-        examples: [
-          "Steps battery power down to a safe, steady 5V for Arduino",
-          "Powers the light-sensing circuit in our Automatic Street Light",
-        ],
-      },
-      {
-        title: "3D Printer & Maker Tools",
+        title: "3D Printer & Custom Robot Parts",
         role: "The Robot Part Factory",
-        superpower: "Melts colorful filament layer-by-layer into real custom parts!",
-        projectTag: "Smart Bin · Obstacle Rover",
+        mediaId: "comp-maker-3dprint",
+        superpower:
+          "Melts colorful filament layer-by-layer into real custom robot mounts & brackets!",
+        projectTag: "Custom Sensor Mounts, Servo Brackets & Robot Shells",
         quickFact:
-          "Watch plastic spaghetti turn into sturdy ultrasonic mounts and wheel brackets right inside the maker lab!",
+          "Watch spools of colorful plastic filament turn into sturdy ultrasonic holders and rover brackets right inside the maker lab!",
         badge: "3D Fab Lab",
         examples: [
-          "Print custom sensor holders and sleek rover mounts",
-          "Master real screwdrivers, nuts, and bolts like a junior engineer",
+          "Prints custom ultrasonic sensor mounts, servo brackets & sleek robot shells",
+        ],
+      },
+      {
+        title: "Breadboard & Jumper Wires",
+        role: "LEGO for Circuits",
+        mediaId: "comp-maker-breadboard",
+        superpower:
+          "LEGO for Circuits — plug wires in and test ideas in seconds with zero soldering!",
+        projectTag: "Week 1 Class 2 Lab & Every Prototype Circuit",
+        quickFact:
+          "Hidden metal clips underneath each row hold wires tight — make a mistake? Just unplug and re-snap in 2 seconds!",
+        badge: "Zero Solder",
+        examples: [
+          "Build open, closed, series, and parallel prototype circuits safely on Day 1",
+        ],
+      },
+      {
+        title: "Screwdrivers, Pliers & Chassis Hardware",
+        role: "Real Builder Hand Tools",
+        mediaId: "comp-maker-tools",
+        superpower:
+          "Real Builder Hand Tools — tighten motors, strip wires, and assemble sturdy robot frames!",
+        projectTag: "Chassis Assembly, Wheel Mounts & Smart Bin Hinges",
+        quickFact:
+          "Picking the right screwdriver tip and gripping nuts cleanly with pliers keeps every motor mount rock-solid!",
+        badge: "Hand Tools",
+        examples: [
+          "Fasten chassis frames, wheel mounts, and Smart Bin hinges like a junior engineer",
+        ],
+      },
+      {
+        title: "Circuit Helpers: Resistors, Transistors, Diodes & Capacitors",
+        role: "Tiny Traffic Cops for Electricity",
+        mediaId: "comp-maker-circuit-parts",
+        superpower:
+          "Tiny Traffic Cops for Electricity — control voltage, act as electronic switches, and store quick bursts of power!",
+        projectTag: "Weeks 3-4 Labs & Automatic Street Light Build",
+        quickFact:
+          "Resistors protect LEDs from too much current, diodes keep power flowing one way, and transistors switch lamps automatically!",
+        badge: "Core Parts",
+        examples: [
+          "Power safe voltage dividers, electronic switches & Automatic Street Light circuits",
         ],
       },
     ],

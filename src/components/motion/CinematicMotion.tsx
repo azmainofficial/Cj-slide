@@ -183,7 +183,7 @@ export function MediaStageFrame({
           alt={slot.alt}
           fill
           priority={priority}
-          sizes="(max-width: 768px) 100vw, 55vw"
+          sizes="(max-width: 768px) 92vw, 55vw"
           className={`object-cover ${imageClassName}`}
         />
       </motion.div>

@@ -41,7 +41,7 @@ export function ProjectCinemaReel({ projects }: ProjectCinemaReelProps) {
                 alt={currentSlot.alt}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 65vw"
+                sizes="(max-width: 1024px) 92vw, 65vw"
                 className="object-cover"
               />
             )}

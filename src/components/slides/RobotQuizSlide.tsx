@@ -843,7 +843,7 @@ export function RobotQuizSlide({
                       alt={activeSlot.alt}
                       fill
                       priority
-                      sizes="(max-width: 768px) 100vw, 56vw"
+                      sizes="(max-width: 768px) 92vw, 56vw"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   )}
