@@ -9,10 +9,10 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ReactNode,
 } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
-  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Cpu,
@@ -21,18 +21,37 @@ import {
   Minimize2,
   Sparkles,
 } from "lucide-react";
-import { SLIDES, TOTAL_SLIDES } from "@/data/slides";
+import { SLIDES, type SlideDefinition } from "@/data/slides";
 import { BackgroundStage } from "@/components/stage/BackgroundStage";
 import { SlideRenderer } from "@/components/slides/SlideRenderer";
 import type { QuizAnswerState } from "@/components/slides/RobotQuizSlide";
 import { EASE_EXPO } from "@/components/motion/CinematicMotion";
-import { OverviewDialog } from "./OverviewDialog";
+import { OverviewDialog, type OverviewSlideItem } from "./OverviewDialog";
 
-function parseHashToSlideIndex(hash: string): number | null {
+export type ActiveDeckId = "orientation" | "class-1";
+
+export interface CustomSlideRenderContext<T extends OverviewSlideItem> {
+  slide: T;
+  lowGpuMode: boolean;
+  onNextSlide: () => void;
+  onPrevSlide: () => void;
+  onGoToSlide: (index: number) => void;
+}
+
+export interface DeckShellProps<T extends OverviewSlideItem = SlideDefinition> {
+  slides?: T[];
+  activeDeck?: ActiveDeckId;
+  deckTitle?: string;
+  overviewHeading?: string;
+  overviewSubheading?: string;
+  renderSlide?: (ctx: CustomSlideRenderContext<T>) => ReactNode;
+}
+
+function parseHashToSlideIndex(hash: string, totalSlides: number): number | null {
   const match = /^#slide-(\d+)$/i.exec(hash.trim());
   if (!match) return null;
   const num = Number.parseInt(match[1], 10);
-  if (Number.isNaN(num) || num < 1 || num > TOTAL_SLIDES) return null;
+  if (Number.isNaN(num) || num < 1 || num > totalSlides) return null;
   return num - 1;
 }
 
@@ -72,7 +91,17 @@ const SLIDE_VARIANTS = {
         },
 };
 
-export function DeckShell() {
+export function DeckShell<T extends OverviewSlideItem = SlideDefinition>({
+  slides: customSlides,
+  activeDeck = "orientation",
+  deckTitle = "Creative Juniors",
+  overviewHeading,
+  overviewSubheading,
+  renderSlide,
+}: DeckShellProps<T> = {}) {
+  const slides = (customSlides ?? (SLIDES as unknown as T[]));
+  const totalSlides = slides.length;
+
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [overviewOpen, setOverviewOpen] = useState<boolean>(false);
@@ -90,33 +119,37 @@ export function DeckShell() {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const hasHydratedHashRef = useRef(false);
 
-  const activeSlide = SLIDES[activeIndex];
+  const safeIndex = Math.min(activeIndex, Math.max(0, totalSlides - 1));
+  const activeSlide = slides[safeIndex];
 
-  const totalQuizQuestions = useMemo(
-    () => SLIDES.reduce((acc, s) => acc + (s.quizCards ? s.quizCards.length : 0), 0),
-    []
-  );
+  const totalQuizQuestions = useMemo(() => {
+    if (renderSlide) return 0;
+    return SLIDES.reduce((acc, s) => acc + (s.quizCards ? s.quizCards.length : 0), 0);
+  }, [renderSlide]);
 
   const totalAnsweredAllRounds = Object.keys(quizAnswers).length;
   const totalCorrectAllRounds = Object.values(quizAnswers).filter((a) => a.correct).length;
 
-  const goToSlide = useCallback((nextIndex: number) => {
-    setActiveIndex((prev) => {
-      const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, nextIndex));
-      if (clamped !== prev) {
-        setDirection(clamped > prev ? 1 : -1);
-      }
-      return clamped;
-    });
-  }, []);
+  const goToSlide = useCallback(
+    (nextIndex: number) => {
+      setActiveIndex((prev) => {
+        const clamped = Math.max(0, Math.min(totalSlides - 1, nextIndex));
+        if (clamped !== prev) {
+          setDirection(clamped > prev ? 1 : -1);
+        }
+        return clamped;
+      });
+    },
+    [totalSlides]
+  );
 
   const nextSlide = useCallback(() => {
     setActiveIndex((prev) => {
-      if (prev >= TOTAL_SLIDES - 1) return prev;
+      if (prev >= totalSlides - 1) return prev;
       setDirection(1);
       return prev + 1;
     });
-  }, []);
+  }, [totalSlides]);
 
   const prevSlide = useCallback(() => {
     setActiveIndex((prev) => {
@@ -142,10 +175,10 @@ export function DeckShell() {
     });
   }, [systemReducedMotion]);
 
-  // Sync URL hash (#slide-1..#slide-17) safely after hydration
+  // Sync URL hash (#slide-1..#slide-N) safely after hydration
   useEffect(() => {
     const syncFromHash = () => {
-      const idx = parseHashToSlideIndex(window.location.hash);
+      const idx = parseHashToSlideIndex(window.location.hash, totalSlides);
       if (idx !== null) {
         goToSlide(idx);
       }
@@ -158,16 +191,16 @@ export function DeckShell() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("hashchange", syncFromHash);
     };
-  }, [goToSlide]);
+  }, [goToSlide, totalSlides]);
 
   useEffect(() => {
-    if (!hasHydratedHashRef.current) return;
+    if (!hasHydratedHashRef.current || !activeSlide) return;
     const expectedHash = `#slide-${activeSlide.id}`;
     if (window.location.hash !== expectedHash) {
       window.history.replaceState(null, "", expectedHash);
     }
-    document.title = `Slide ${activeSlide.id}/${TOTAL_SLIDES}: ${activeSlide.title} | Creative Juniors`;
-  }, [activeSlide]);
+    document.title = `Slide ${activeSlide.id}/${totalSlides}: ${activeSlide.title} | ${deckTitle}`;
+  }, [activeSlide, totalSlides, deckTitle]);
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -238,13 +271,21 @@ export function DeckShell() {
 
       if (key === "End") {
         e.preventDefault();
-        goToSlide(TOTAL_SLIDES - 1);
+        goToSlide(totalSlides - 1);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [overviewOpen, nextSlide, prevSlide, goToSlide, toggleFullscreen, toggleLowGpuMode]);
+  }, [
+    overviewOpen,
+    nextSlide,
+    prevSlide,
+    goToSlide,
+    toggleFullscreen,
+    toggleLowGpuMode,
+    totalSlides,
+  ]);
 
   const handleQuizAnswer = useCallback(
     (cardId: string, guessIsRobot: boolean, actualIsRobot: boolean) => {
@@ -289,7 +330,7 @@ export function DeckShell() {
     }
   };
 
-  const progressPct = ((activeIndex + 1) / TOTAL_SLIDES) * 100;
+  const progressPct = ((safeIndex + 1) / totalSlides) * 100;
   const slideMotionCustom = { dir: direction, reduced: lowGpuMode };
 
   return (
@@ -305,28 +346,19 @@ export function DeckShell() {
 
         {/* Persistent restrained daylight 3D stage + paper grain */}
         <BackgroundStage
-          slideIndex={activeIndex}
+          slideIndex={safeIndex}
           cameraPreset={activeSlide.camera}
           lowGpuMode={lowGpuMode}
         />
 
-        {/* FLOATING TOP CHROME: Compact Logo Pill + Resource Hub Link (Left) + Chapter Pill (Right) */}
+        {/* FLOATING TOP CHROME: Compact Logo + Deck Switcher Pill (Left) + Chapter Pill (Right) */}
         <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-3 pt-2.5 sm:px-5 sm:pt-3">
-          <div className="pointer-events-auto flex items-center gap-2">
-            <Link
-              href="/"
-              aria-label="Back to Course Resource Pack Home"
-              className="cj-glass-pill cj-pressable inline-flex h-10 items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-extrabold text-[#5242d3] transition-colors hover:bg-[#f1efff]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Course Hub</span>
-            </Link>
-
+          <div className="cj-glass-pill pointer-events-auto inline-flex h-10 items-center gap-1.5 rounded-full pl-2.5 pr-1.5 sm:gap-2 sm:pl-3.5 sm:pr-2">
             <button
               type="button"
               onClick={() => goToSlide(0)}
               aria-label="Go to Slide 1: Creative Juniors Cover"
-              className="cj-glass-pill cj-pressable inline-flex h-10 items-center gap-2.5 rounded-full px-3.5 cursor-pointer"
+              className="cj-pressable inline-flex items-center gap-2 rounded-full py-1 pr-0.5 cursor-pointer"
             >
               <Image
                 src="/images/brand/creative-juniors-logo.png"
@@ -334,26 +366,52 @@ export function DeckShell() {
                 width={147}
                 height={62}
                 priority
-                className="h-6 w-auto object-contain"
+                className="h-5 w-auto object-contain sm:h-6"
               />
-              <span
-                className="hidden h-4 w-[1px] bg-[#252448]/12 md:inline-block"
-                aria-hidden="true"
-              />
-              <span className="hidden font-display text-xs font-extrabold tracking-tight text-[#252448] md:inline">
-                Robotics For Juniors
-              </span>
             </button>
+
+            <span
+              className="h-4 w-[1px] bg-[#252448]/12"
+              aria-hidden="true"
+            />
+
+            <nav
+              aria-label="Course deck switcher"
+              className="inline-flex items-center gap-0.5 rounded-full bg-[#252448]/[0.05] p-0.5"
+            >
+              <Link
+                href="/"
+                aria-current={activeDeck === "orientation" ? "page" : undefined}
+                className={`cj-pressable rounded-full px-2 py-1 font-display text-[11px] font-extrabold leading-none transition-colors sm:px-2.5 sm:text-xs ${
+                  activeDeck === "orientation"
+                    ? "bg-[#6654ec] text-white shadow-[0_2px_8px_rgba(102,84,236,0.28)]"
+                    : "text-[#646582] hover:text-[#252448]"
+                }`}
+              >
+                Orientation
+              </Link>
+              <Link
+                href="/class-1"
+                aria-current={activeDeck === "class-1" ? "page" : undefined}
+                className={`cj-pressable rounded-full px-2 py-1 font-display text-[11px] font-extrabold leading-none transition-colors sm:px-2.5 sm:text-xs ${
+                  activeDeck === "class-1"
+                    ? "bg-[#6654ec] text-white shadow-[0_2px_8px_rgba(102,84,236,0.28)]"
+                    : "text-[#646582] hover:text-[#252448]"
+                }`}
+              >
+                Class 1
+              </Link>
+            </nav>
           </div>
 
-          <div className="cj-glass-pill pointer-events-auto inline-flex h-10 max-w-[62vw] items-center gap-2.5 rounded-full px-3.5">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#5242d3] tabular-nums">
+          <div className="cj-glass-pill pointer-events-auto inline-flex h-10 max-w-[44vw] sm:max-w-[54vw] items-center gap-2 rounded-full px-3 sm:gap-2.5 sm:px-3.5">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.12em] text-[#5242d3] tabular-nums">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: activeSlide.camera.accentHex }}
                 aria-hidden="true"
               />
-              {String(activeSlide.id).padStart(2, "0")} / {TOTAL_SLIDES}
+              {String(activeSlide.id).padStart(2, "0")} / {totalSlides}
             </span>
             <span
               className="hidden h-3.5 w-[1px] bg-[#252448]/12 md:inline-block"
@@ -373,7 +431,7 @@ export function DeckShell() {
         >
           <AnimatePresence mode="popLayout" initial={false} custom={slideMotionCustom}>
             <motion.div
-              key={activeSlide.id}
+              key={`${activeDeck}-${activeSlide.id}`}
               custom={slideMotionCustom}
               variants={SLIDE_VARIANTS}
               initial="enter"
@@ -385,22 +443,32 @@ export function DeckShell() {
               }}
               className="flex w-full flex-1 flex-col justify-center md:h-full"
             >
-              <SlideRenderer
-                slide={activeSlide}
-                lowGpuMode={lowGpuMode}
-                quizAnswers={quizAnswers}
-                onQuizAnswer={handleQuizAnswer}
-                onQuizReset={handleQuizReset}
-                totalQuizQuestions={totalQuizQuestions}
-                totalCorrectAllRounds={totalCorrectAllRounds}
-                totalAnsweredAllRounds={totalAnsweredAllRounds}
-                onStartDeck={nextSlide}
-              />
+              {renderSlide ? (
+                renderSlide({
+                  slide: activeSlide,
+                  lowGpuMode,
+                  onNextSlide: nextSlide,
+                  onPrevSlide: prevSlide,
+                  onGoToSlide: goToSlide,
+                })
+              ) : (
+                <SlideRenderer
+                  slide={activeSlide as unknown as SlideDefinition}
+                  lowGpuMode={lowGpuMode}
+                  quizAnswers={quizAnswers}
+                  onQuizAnswer={handleQuizAnswer}
+                  onQuizReset={handleQuizReset}
+                  totalQuizQuestions={totalQuizQuestions}
+                  totalCorrectAllRounds={totalCorrectAllRounds}
+                  totalAnsweredAllRounds={totalAnsweredAllRounds}
+                  onStartDeck={nextSlide}
+                />
+              )}
             </motion.div>
           </AnimatePresence>
 
           <div className="visually-hidden" aria-live="polite" aria-atomic="true">
-            Slide {activeSlide.id} of {TOTAL_SLIDES}: {activeSlide.title}
+            Slide {activeSlide.id} of {totalSlides}: {activeSlide.title}
           </div>
         </main>
 
@@ -413,7 +481,7 @@ export function DeckShell() {
             <button
               type="button"
               onClick={prevSlide}
-              aria-disabled={activeIndex === 0}
+              aria-disabled={safeIndex === 0}
               aria-label="Previous slide"
               className="cj-pressable inline-flex h-9 w-9 items-center justify-center rounded-full text-[#252448] hover:bg-[#f1efff] hover:text-[#5242d3] aria-disabled:opacity-35 aria-disabled:cursor-not-allowed cursor-pointer sm:w-auto sm:gap-1 sm:px-3"
             >
@@ -429,7 +497,7 @@ export function DeckShell() {
                 aria-label="Presentation progress"
                 aria-valuenow={activeSlide.id}
                 aria-valuemin={1}
-                aria-valuemax={TOTAL_SLIDES}
+                aria-valuemax={totalSlides}
               >
                 <div
                   className="h-full origin-left rounded-full transition-[transform,background-color] duration-300 ease-out"
@@ -440,14 +508,14 @@ export function DeckShell() {
                 />
               </div>
               <span className="font-mono text-[11px] font-bold text-[#646582] tabular-nums">
-                {String(activeSlide.id).padStart(2, "0")}/{TOTAL_SLIDES}
+                {String(activeSlide.id).padStart(2, "0")}/{totalSlides}
               </span>
             </div>
 
             <button
               type="button"
               onClick={nextSlide}
-              aria-disabled={activeIndex === TOTAL_SLIDES - 1}
+              aria-disabled={safeIndex === totalSlides - 1}
               aria-label="Next slide"
               className="cj-btn-primary h-9 w-9 px-0 text-xs aria-disabled:opacity-35 aria-disabled:cursor-not-allowed sm:w-auto sm:gap-1 sm:px-3.5"
             >
@@ -464,7 +532,7 @@ export function DeckShell() {
               type="button"
               onClick={() => setOverviewOpen(true)}
               title="All Slides (G)"
-              aria-label="Open 17-slide overview grid (Shortcut G)"
+              aria-label={`Open ${totalSlides}-slide overview grid (Shortcut G)`}
               className="cj-pressable inline-flex h-9 items-center gap-1 rounded-full px-2.5 text-xs font-extrabold text-[#252448] hover:bg-[#f1efff] hover:text-[#5242d3] cursor-pointer"
             >
               <LayoutGrid className="h-4 w-4 text-[#6654ec]" aria-hidden="true" />
@@ -518,11 +586,13 @@ export function DeckShell() {
           </div>
         </nav>
 
-        {/* 17-Slide Overview Native <dialog> Modal */}
+        {/* Overview Native <dialog> Modal */}
         <OverviewDialog
           open={overviewOpen}
-          slides={SLIDES}
-          activeIndex={activeIndex}
+          slides={slides}
+          activeIndex={safeIndex}
+          deckHeading={overviewHeading}
+          deckSubheading={overviewSubheading}
           onSelectSlide={goToSlide}
           onClose={() => setOverviewOpen(false)}
         />

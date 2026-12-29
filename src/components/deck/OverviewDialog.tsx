@@ -2,12 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import { LayoutGrid, X } from "lucide-react";
-import type { SlideDefinition } from "@/data/slides";
+import type { CameraPreset } from "@/data/slides";
+
+export interface OverviewSlideItem {
+  id: number;
+  title: string;
+  eyebrow: string;
+  camera: CameraPreset;
+}
 
 interface OverviewDialogProps {
   open: boolean;
-  slides: SlideDefinition[];
+  slides: OverviewSlideItem[];
   activeIndex: number;
+  deckHeading?: string;
+  deckSubheading?: string;
   onSelectSlide: (index: number) => void;
   onClose: () => void;
 }
@@ -16,10 +25,14 @@ export function OverviewDialog({
   open,
   slides,
   activeIndex,
+  deckHeading,
+  deckSubheading = "Jump directly to any slide in the Creative Juniors deck",
   onSelectSlide,
   onClose,
 }: OverviewDialogProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const totalSlides = slides.length;
+  const resolvedHeading = deckHeading ?? `All ${totalSlides} Orientation Slides`;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -88,10 +101,10 @@ export function OverviewDialog({
           </span>
           <div>
             <h1 id="overview-dialog-title" className="font-display text-xl font-extrabold text-[#252448]">
-              All 17 Orientation Slides
+              {resolvedHeading}
             </h1>
             <p className="text-xs font-semibold text-[#646582]">
-              Jump directly to any slide in the Creative Juniors deck
+              {deckSubheading}
             </p>
           </div>
         </div>
@@ -127,7 +140,7 @@ export function OverviewDialog({
                   <div>
                     <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-bold">
                       <span className={isCurrent ? "text-[#5242d3]" : "text-[#646582]"}>
-                        {String(slide.id).padStart(2, "0")} / 17
+                        {String(slide.id).padStart(2, "0")} / {totalSlides}
                       </span>
                       <span
                         className="h-2.5 w-2.5 rounded-full"

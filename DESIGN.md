@@ -47,8 +47,10 @@ The presentation mirrors the official [creativejuniors.com](https://creativejuni
 
 ### Floating Minimal Pill Chrome & Viewport Budget (`DeckShell.tsx`)
 
+- **Multi-Deck Architecture (`/` & `/class-1`)**:
+  - `DeckShell.tsx` and `OverviewDialog.tsx` power both the 17-slide **Orientation** deck at `/` (`src/data/slides.ts`) and the 16-slide 3-hour **Class 1: Robotics Kit, Electricity & First Circuits** hands-on lab deck at `/class-1` (`src/data/class1Slides.ts` + `src/components/class1/`), sharing the exact floating cinema chrome, URL hash sync (`#slide-1`..`#slide-N`), keyboard shortcuts, and daylight 3D stage.
 - **Floating chrome, not full-width bars**:
-  - Top-left: Compact frosted glass pill (`.cj-glass-pill`, `h-10`) holding the official Creative Juniors logo and `Robotics For Juniors` label. Clicking returns to Slide 1.
+  - Top-left: Compact frosted glass pill (`.cj-glass-pill`, `h-10`) holding the official Creative Juniors logo (click to jump to Slide 1) and a compact `Orientation` | `Class 1` Next.js `<Link>` deck switcher.
   - Top-right: Compact pill showing the slide accent dot, `01 / 17` tabular counter, and truncated active slide title.
   - Bottom-center: Floating cinema dock containing `Prev`, a GPU-scaled (`scaleX`) progress rail, `Next`, Overview Grid (`G`), Low-GPU toggle (`L`), and Fullscreen (`F`).
 - **>88% Canvas Ratio**: On desktop (`md:` and up), `<main>` reserves only `pt-[52px] pb-[62px]`, leaving more than 88% of the viewport height dedicated purely to the slide canvas.

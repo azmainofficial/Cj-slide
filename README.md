@@ -1,8 +1,15 @@
-# Creative Juniors — Robotics For Juniors (17-Slide Interactive 3D Orientation)
+# Creative Juniors — Robotics For Juniors (Interactive 3D Course Decks)
 
-> **Developer Documentation:** Read [**DESIGN.md**](./DESIGN.md) for the complete brand palette, 17-slide architecture map, real-photo rules, and motion/3D engineering standards, and [**TOOLS_AND_SKILLS.md**](./TOOLS_AND_SKILLS.md) for exact package versions, AI playbooks/skills, and maintenance recipes.
+> **Developer Documentation:** Read [**DESIGN.md**](./DESIGN.md) for the complete brand palette, multi-deck architecture (`/` Orientation + `/class-1` 3-Hour Lab), real-photo rules, and motion/3D engineering standards, and [**TOOLS_AND_SKILLS.md**](./TOOLS_AND_SKILLS.md) for exact package versions, AI playbooks/skills, and maintenance recipes.
 
-Interactive 17-slide orientation presentation for **Creative Juniors: Robotics For Juniors** (Ages 9–12 · 2 Months · 16 Classes · 4 Real Hardware Builds), styled to match the official [creativejuniors.com](https://creativejuniors.com/) bright, joyful STEM-lab brand identity. Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and a persistent SSR-safe daylight **Three.js** studio stage with a bright pastel Low-GPU / Reduced-Motion fallback.
+Interactive web slide decks for **Creative Juniors: Robotics For Juniors** (Ages 9–12 · 2 Months · 16 Classes · 4 Real Hardware Builds), styled to match the official [creativejuniors.com](https://creativejuniors.com/) bright, joyful STEM-lab brand identity. Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and a persistent SSR-safe daylight **Three.js** studio stage with a bright pastel Low-GPU / Reduced-Motion fallback.
+
+### Live Course Routes (Floating Top-Left Deck Switcher)
+
+| Route | Slides | Focus |
+| --- | --- | --- |
+| **`/`** | **17 Slides** | **Orientation Deck** — Robotics intro, Sense-Think-Act arena, Robot-or-Not quizzes, hardware kits, 8-week roadmap, Build-a-Bot mission |
+| **`/class-1`** | **16 Slides** | **Class 1 (3-Hour Hands-On Lab)** — Kit 7-part roll-call, Breadboard X-Ray, Water-Pipe Voltage/Current sim, Load & Resistance sim, Open/Closed/Short Circuit sim, 15:00 Break Timer, DC Motor Polarity sim, Series vs. Parallel live simulator, 3 hands-on lab cards, and 5-case Circuit Detective game |
 
 ---
 
